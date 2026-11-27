@@ -2418,7 +2418,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimesta
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 window.__cgpChay = true;
-const APP = "canga", TEN = "Cân Gà Pro", APP_VER = "2026-11-20-CGP6";
+const APP = "canga", TEN = "Cân Gà Pro", APP_VER = "2026-11-27-CGP7";
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -2475,6 +2475,27 @@ function ghiMay(uid){
        const i = ds.indexOf(uid); if(i >= 0) ds.splice(i, 1); ds.push(uid); if(ds.length > 12) ds = ds.slice(ds.length - 12);
        o.uids = ds; localStorage.setItem(K.dev, JSON.stringify(o)); }catch(e){}
 }
+/* [CGP7] MÁY KHÁCH BÁO VỀ (Rules Z12 · may_app/{uid}__canga) — y như Sổ Nợ báo users/{uid}/meta/app: app Quản trị biết khách
+   chạy bản nào, mở app lần cuối lúc nào, máy gì, đã cài ra màn hình chưa, máy đó còn đăng nhập tài khoản nào khác.
+   6 giờ / lần mỗi máy (đổi bản / đổi tài khoản thì báo ngay) · chủ phần mềm không báo · chưa Publish Z12 / chủ tắt nhận báo
+   (billing/config.choBaoMay:false) / mất mạng ⇒ thôi, không làm phiền khách, app vẫn chạy y như cũ. */
+let _baoDang = false;
+function baoMay(uid){
+  try{
+    if(!uid || !G.u || G.u.uid !== uid || laAdmin() || _baoDang) return;
+    const k = "cgp_bao_v1", cu = LS(k, {}) || {}, dev = maMay(), b = String(APP_VER).slice(0, 60);
+    if(cu.u === uid && cu.b === b && cu.d === dev && (Date.now() - Number(cu.t || 0)) < 6 * 3600000) return;
+    let khac = [];
+    try{ const o = JSON.parse(localStorage.getItem(K.dev) || "{}") || {};
+         khac = (Array.isArray(o.uids) ? o.uids : []).filter(x => typeof x === "string" && x && x !== uid && x.length <= 128).slice(-11); }catch(e){}
+    _baoDang = true;
+    setDoc(doc(db, "may_app", uid + "__" + APP), { uid, app:APP, build:b, at:serverTimestamp(), atMs:Date.now(),
+      ua:String(navigator.userAgent || "").slice(0, 180), pwa:!!daCai(), dev:String(dev || "").slice(0, 40), devUids:khac })
+      .then(() => { _baoDang = false; if(G.u && G.u.uid === uid) LSet(k, { u:uid, b, d:dev, t:Date.now() }); }, () => { _baoDang = false; });
+  }catch(e){ _baoDang = false; }
+}
+/* app cài ra màn hình hay mở sẵn nhiều ngày — mỗi lần khách quay lại app thì báo (vẫn 6 giờ / lần) ⇒ "mở lần cuối" luôn đúng */
+document.addEventListener("visibilitychange", () => { try{ if(!document.hidden && G.u) baoMay(G.u.uid); }catch(e){} });
 /* Hộp thư thật — y hopThuThat() của Rules và snHopThuThat() của Sổ Nợ */
 function hopThuThat(e){
   e = String(e || "").toLowerCase(); const p = e.split("@"); if(p.length !== 2) return "";
@@ -3203,7 +3224,7 @@ onAuthStateChanged(auth, u => {
   if(gp && gp.uid !== u.uid) xoaGP();
   G.ver = (gp && gp.uid === u.uid && Number(gp.ver)) || 0;
   if(laAdmin()){ luuGP(); moApp({ ma:"admin" }, true); return; }
-  ghiMay(u.uid);
+  ghiMay(u.uid); baoMay(u.uid);
   if(!(window.__cgpMoNhanh === u.uid && !congMo())) moCong(veCho("Đang kiểm tra tài khoản…"), "cho");
   ngheLic(); ngheAcc(); kiemGio();
 });
@@ -3218,7 +3239,7 @@ setInterval(() => { if(!document.hidden && G.u){ danhGia(); if(Date.now() - (G.l
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "canga", APP_VERSION = "2026-11-20-CGP6";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
+const APP_ID = "canga", APP_VERSION = "2026-11-27-CGP7";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
