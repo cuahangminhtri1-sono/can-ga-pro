@@ -771,7 +771,7 @@ function qrInfo(st,c,cf){if(!bankOK(cf))return null;var amt=qrAmt(c);if(amt<=0)r
 /* ===CORE-END=== */
 
 /* ---------- môi trường ---------- */
-var CG_VER='2026-12-04-CG10';
+var CG_VER='2026-12-11-CG12';
 /* nhận biết đang nằm trong app quy trình bằng chính thẻ khung chứa — không phụ thuộc trang chính đã chạy xong script hay chưa */
 var EMBED=false;try{EMBED=window.parent!==window&&!!window.frameElement&&window.frameElement.id==='canGaFrame'}catch(e){EMBED=false}
 var SA=!!window.CANGA_STANDALONE||EMBED, mem={}, RAW={}, FAIL={};
@@ -2843,6 +2843,798 @@ khoNapVe().then(function(){khoHen(20000)});
 window.addEventListener('storage',function(e){var k=e?e.key:null;if(k===null||k===KHO_V||k===KHO_META)khoNapVe();else if(k===KH){khoDonTrung();khoHen(20000)}});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')khoNapVe(true)});
 </script>
+<!-- ═══════════════ [CGT2] 📡 ĐỒNG BỘ TRỰC TIẾP 100% NHIỀU MÁY — PHẦN MÀN HÌNH + BỘ GỘP (thay hẳn khối [CGT1] chỉ-xem) ═══════════════
+     MINH TRÍ (11/12/2026): "Nếu trường hợp công nhân không biết cài đặt và chỉnh cân thì phải làm sao. Mình muốn đồng bộ trực tiếp 100%
+     giữa các máy. không có sai lệch dù chỉ 1 nét".
+     CÁCH CHẠY
+       • Mọi máy đăng nhập CÙNG tài khoản dùng CHUNG 1 phiếu đang cân: từng mã cân, số đang bấm trên mặt cân (cả ô Số con, loại gà
+         đang cân, chế độ cân bì), số cân Bluetooth đang nhảy, khách, giá, trừ bì, phí, cọc, nợ cũ, khách trả, giá vốn. Máy NÀO cũng sửa
+         được: công nhân chỉ việc bấm số, chủ ngồi nhà đặt giá / trừ bì / tên khách / sửa mã sai… máy kia đổi theo ngay (≈ 1 giây).
+       • Máy chủ giữ phiếu dạng TỪNG Ô (canga_truc/{uid}/phieu/{mã phiếu} — Rules VÁ Z17): mỗi lần sửa chỉ gửi đúng ô vừa đổi, Firestore
+         gộp theo từng ô ⇒ 2 máy sửa 2 chỗ khác nhau cùng lúc không đè nhau; mỗi mã cân 1 ô riêng ⇒ không bao giờ mất mã; xoá = gắn dấu xoá.
+         Mọi máy đọc CÙNG bản trên máy chủ, đổi ra phiếu bằng CÙNG 1 hàm ⇒ màn hình các máy giống nhau từng chữ.
+       • Mất mạng: máy vẫn cân bình thường, các thay đổi nằm chờ; có mạng lại là tự gửi. Tắt app lúc chưa gửi kịp: lần mở sau tự so
+         3 chiều (bản chung lần trước · máy này · máy chủ) và gửi bù — ô nào máy khác đã sửa trong lúc đó thì giữ bản của máy kia.
+       • Phiếu mới / Xoá hết / mở phiếu cũ trong Sổ / lấy lại phiếu vừa xoá ở 1 máy ⇒ máy khác theo sang phiếu đó. Máy đang bấm cân dở
+         (cộng mã trong 30 giây qua) thì KHÔNG bị kéo đi giữa chừng: hiện dòng "Máy … vừa mở phiếu mới — Chuyển sang".
+       • 2 nhóm cân 2 nơi cùng lúc (cùng tài khoản): mỗi phiếu 1 doc riêng, không đè nhau — thanh "Phiếu đang mở" để chọn phiếu muốn xem.
+       • Cân Gà Pro (bán riêng) còn đồng bộ CÀI ĐẶT + SỔ PHIẾU ĐÃ LƯU (Gà Nòi QT / QTC đã có khối [DB1] lo phần này — không đụng).
+     KHÔNG ĐỤNG KHỐI KHÁC
+       • Không sửa dòng code nào của Cân Gà. Bọc thêm 5 hàm (gọi lại hàm gốc y nguyên): saveState · saveCfg · saveHist (báo "vừa đổi") ·
+         renderScale (vẽ số cân Bluetooth của máy khác) · undoLast (xoá ĐÚNG mã đang hỏi — mã khác vừa tới từ máy khác không bị xoá nhầm).
+       • Chưa đăng nhập / tắt đồng bộ / chưa Publish Rules Z17 / lỗi ⇒ khối tự đứng ngoài, app cân y như bản cũ. Bọc try/catch toàn bộ.
+     Ranh giới khối: từ dòng này tới "HẾT [CGT2] phần màn hình". ═══════════════ -->
+<style id="cgt2-css">
+header.top #btnClose{white-space:nowrap;flex-shrink:0}
+.cgt-nut{flex:0 1 auto;min-width:0;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:4px 10px;font:700 12.5px var(--f-body)}
+.cgt-nut.co{color:var(--ok);border-color:var(--ok)}
+.cgt-nut.loi{color:var(--warn);border-color:var(--warn)}
+.cgt2-chon{display:flex;flex-direction:column;gap:6px;padding-block:2px 6px}
+.cgt2-chon[hidden]{display:none!important}
+.cgt2-ds{display:flex;gap:6px;overflow-x:auto;align-items:center;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cgt2-ds::-webkit-scrollbar{display:none}
+.cgt2-ds>span{flex:none;font-size:12px;color:var(--muted);font-weight:700}
+.cgt2-chip{flex:none;max-width:72vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;font:600 12.5px var(--f-body)}
+.cgt2-chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cgt2-bao{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;line-height:1.4;border:1px solid var(--accent);border-radius:10px;padding:7px 10px;background:var(--surface);color:var(--ink)}
+.cgt2-bao.loi{border-color:var(--warn)}
+.cgt2-bao b{font-weight:800}
+.cgt2-bao .btn{padding:6px 10px;margin-left:auto}
+.cgt2-dv{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.cgt2-dv>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.cgt2-dv b{font-size:14px;word-break:break-word}
+.cgt2-dv small{font-size:12px;color:var(--muted);word-break:break-word}
+.cgt2-dv.on{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.cgt2-tt{font-size:13px;line-height:1.45;border-radius:10px;padding:8px 10px;background:var(--bg);border:1px solid var(--line)}
+.cgt2-tt.loi{border-color:var(--warn);color:var(--warn)}
+.cgt2-tt.ok{border-color:var(--ok)}
+@media print{.cgt-nut,.cgt2-chon{display:none!important}}
+</style>
+<script id="cgt2-js">
+(function(){
+'use strict';
+if(window.__CGT2__)return;
+var CG2=window.__CGT2__={ver:'CGT2'};
+try{
+var D=document,W=window;
+var K_MAY='cgt_may_v1',K_CAI='cgt2_cai_v1',K_CAI1='cgt_cai_v1',K_P='cgt2_p_';
+/* online: quá 6 phút không thấy dấu "đang mở" ⇒ đã rời mạng · ban: vừa cộng mã trong 30 giây / vừa bấm số trong 15 giây ⇒ không kéo
+   sang phiếu khác · auto: máy đang "tự theo" chuyển sang phiếu khác khi phiếu đó vừa cân mà phiếu đang xem đứng yên quá 2 phút */
+var T={online:6*6e4,ping:4*6e4,ban:3e4,banGo:15e3,auto:2*6e4,loi:6e4,quyen:15*6e4,bt:700,btNhip:9000,btTuoi:14000,luu:2500,soCho:8000,soLo:3,maxS:290000};
+var ID_OK=/^[A-Za-z0-9_-]{1,64}$/,MAY_OK=/^[a-z0-9]{8,40}$/,KEY_OK=/^[A-Za-z0-9_-]{1,40}$/;
+var CF=['name','phone','note'],PF=['fee','deposit','oldDebt','paid','costPrice'],GF=['name','price','haoPct','truCon','truKg'],GS={name:1},
+    TF=['mode','perMa','nLong','kgLong','total'],EF=['gid','kind','w','con','at'],ES={gid:1,kind:1},
+    TOP={id:1,createdAt:1,customer:1,flock:1,groups:1,entries:1,fee:1,deposit:1,oldDebt:1,paid:1,costPrice:1,dirty:1,sample:1};
+
+function own(o,k){return !!o&&Object.prototype.hasOwnProperty.call(o,k)}
+function lsG(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsS(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function jp(s){if(typeof s!=='string'||!s)return null;try{return JSON.parse(s)}catch(e){return null}}
+function laObj(o){return !!o&&typeof o==='object'&&!Array.isArray(o)}
+function str(v){return typeof v==='string'?v:(v==null?'':(typeof v==='number'||typeof v==='boolean'?String(v):''))}
+function num(v){var n=+v;return isFinite(n)?n:0}
+function clone(v){return v==null?v:JSON.parse(JSON.stringify(v))}
+function onDinh(v){
+  if(v===undefined)return'null';
+  if(v===null||typeof v!=='object')return JSON.stringify(v);
+  var i,o=[];
+  if(Array.isArray(v)){for(i=0;i<v.length;i++)o.push(onDinh(v[i]));return'['+o.join(',')+']'}
+  var ks=Object.keys(v).sort();
+  for(i=0;i<ks.length;i++){if(v[ks[i]]===undefined)continue;o.push(JSON.stringify(ks[i])+':'+onDinh(v[ks[i]]))}
+  return'{'+o.join(',')+'}';
+}
+function bam(s){var h=0x811c9dc5,i;for(i=0;i<s.length;i++){h^=s.charCodeAt(i);h=(h+((h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24)))>>>0}return h.toString(36)+'_'+s.length.toString(36)}
+function khoaId(id){id=String(id);return KEY_OK.test(id)?id:'h_'+bam(id)}
+function cat(s,n){return String(s==null?'':s).slice(0,n)}
+
+/* ═════════ MÁY NÀY · CÀI ĐẶT RIÊNG ═════════ */
+var MAY=(function(){
+  var m=lsG(K_MAY);
+  if(!MAY_OK.test(m||'')){var c='abcdefghijklmnopqrstuvwxyz0123456789',a=null,i;m='';
+    try{a=W.crypto.getRandomValues(new Uint8Array(16))}catch(e){a=null}
+    for(i=0;i<16;i++)m+=c.charAt((a?a[i]:Math.floor(Math.random()*256))%36);lsS(K_MAY,m)}
+  return m;
+})();
+var CAI=(function(){var o={dongbo:true,ten:''},c=jp(lsG(K_CAI)),c1;
+  if(laObj(c)){if(typeof c.dongbo==='boolean')o.dongbo=c.dongbo;if(typeof c.ten==='string')o.ten=cat(c.ten,30)}
+  else{c1=jp(lsG(K_CAI1));if(laObj(c1)&&typeof c1.ten==='string')o.ten=cat(c1.ten,30)}   /* tên máy đã đặt ở bản [CGT1] */
+  return o})();
+function luuCai(){lsS(K_CAI,JSON.stringify(CAI))}
+function tenMacDinh(){var os='Máy';try{var o=osName();os=o==='máy tính'?'Máy tính':o}catch(e){}return os+' · '+MAY.slice(-4)}
+function tenMay(){var t=String(CAI.ten||'').replace(/\s+/g,' ').trim();return t||tenMacDinh()}
+
+/* ═════════ TRẠNG THÁI ═════════ */
+var S={net:null,uid:'',app:'',loi:'',loiChu:'',loiLuc:0,
+  nghe:false,huy:[],huyDoc:null,docId:'',docPtr:undefined,daCo:false,moCache:true,mo:{},moP:{},
+  ptr:'',base:null,ghim:false,ras:false,srv:null,srvLuc:0,srvHen:0,
+  bay:0,bayLuc:0,hoan:0,canLuc:0,goLuc:0,bao:null,may:{},svOff:0,svCo:false,pingLuc:0,pingKey:'',
+  btKey:'',btLuc:0,btHen:0,btNhan:0,btXem:'',btHien:false,hen:0,veTienSau:false,veCaiSau:false,daVeNut:'',ngan:false,
+  caiBase:null,caiCo:false,caiHen:0};
+function NETc(){var n=null;try{n=W.__CGT2_NET__||null}catch(e){n=null}if(!n){try{n=W.parent&&W.parent!==W?W.parent.__CGT2_NET__:null}catch(e){n=null}}return n||null}
+function moCan(){try{return isOpen()}catch(e){return true}}
+function nowSv(){return Date.now()+S.svOff}
+
+/* ═════════ LƯU TRÊN MÁY (theo tài khoản) ═════════ */
+function kP(x){return K_P+S.uid+(x||'')}
+function napP(){var p=jp(lsG(kP()))||{},s=jp(lsG(kP('_s')));
+  S.ptr=typeof p.ptr==='string'&&ID_OK.test(p.ptr)?p.ptr:'';S.ghim=p.ghim===true;
+  S.srv=laObj(s)&&s.__rid===S.ptr?s:null;
+  var c=jp(lsG(kP('_c')));S.caiBase=laObj(c)?c:null;
+  var so=jp(lsG(kP('_so')));SO.base=laObj(so)&&laObj(so.b)?so.b:null;SO.t=laObj(so)?num(so.t):0}
+function luuP(){if(S.uid)lsS(kP(),JSON.stringify({ptr:S.ptr,ghim:S.ghim}))}
+function luuSrv(v){S.srv=clone(v);S.srv.__rid=S.ptr;if(S.srvHen)return;S.srvHen=setTimeout(function(){S.srvHen=0;if(S.uid&&S.srv&&S.srv.__rid===S.ptr)lsS(kP('_s'),JSON.stringify(S.srv))},T.luu)}
+function luuCaiBase(){if(S.uid&&S.caiBase)lsS(kP('_c'),JSON.stringify(S.caiBase))}
+
+/* ═════════ PHIẾU ⇄ DOC TỪNG Ô ═════════
+   doc: { v, mo, tu, ca, d, c{name,phone,note}, fl, p{fee,deposit,oldDebt,paid,costPrice}, xt{khoá lạ: JSON},
+          g{khoá:{i,o,x,name,price,haoPct,truCon,truKg,tare{mode,perMa,nLong,kgLong,total},j{…}}},
+          e{khoá:{i,o,x,gid,kind,w,con,at,j{…}}}, k{w,c,f,k,g,l,ad,by}, bt{on,v,s,by,n}, by, t, app, ban }
+   o = thứ tự (mã mới = lớn nhất + 1, cùng số thì xếp theo mã) · x = dấu xoá · i = mã gốc */
+function gVal(f,v){return GS[f]?str(v):num(v)}
+function eVal(f,v){return ES[f]?str(v):num(v)}
+function extra(o,bo){var j={},n=0,k;for(k in o)if(own(o,k)&&!bo[k]&&o[k]!==undefined){j[k]=JSON.stringify(o[k]);n++}return n?j:null}
+var BO_G={id:1,name:1,price:1,haoPct:1,truCon:1,truKg:1,tare:1},BO_T={mode:1,perMa:1,nLong:1,kgLong:1,total:1},BO_E={id:1,gid:1,kind:1,w:1,con:1,at:1};
+function gDoc(g,o){var x={i:String(g.id),o:o,x:false},t=laObj(g.tare)?g.tare:{},i,j;
+  for(i=0;i<GF.length;i++)x[GF[i]]=gVal(GF[i],g[GF[i]]);
+  x.tare={};for(i=0;i<TF.length;i++)x.tare[TF[i]]=TF[i]==='mode'?(str(t.mode)||'none'):num(t[TF[i]]);
+  j=extra(g,BO_G);if(j)x.j=j;j=extra(t,BO_T);if(j)x.tj=j;
+  return x}
+function eDoc(e,o){var x={i:String(e.id),o:o,x:false},i,j;for(i=0;i<EF.length;i++)x[EF[i]]=eVal(EF[i],e[EF[i]]);if(x.kind!=='b')x.kind='h';j=extra(e,BO_E);if(j)x.j=j;return x}
+function kDoc(){return{w:str(K.w),c:str(K.c),f:K.field==='c'?'c':'w',k:K.kind==='b'?'b':'h',g:str(K.gid),l:str(K.lastId)}}
+function docMoi(st,tu){
+  var d={v:2,mo:true,tu:tu||'',ca:num(st.createdAt)||Date.now(),d:st.dirty===true,c:{},fl:st.flock?JSON.stringify(st.flock):'',p:{},xt:{},g:{},e:{},k:kDoc(),bt:{on:false,v:-1,s:false,by:MAY,n:0},by:MAY},i,k;d.k.ad=num(cfg.autoDec);d.k.by=MAY;
+  for(i=0;i<CF.length;i++)d.c[CF[i]]=str(st.customer&&st.customer[CF[i]]);
+  for(i=0;i<PF.length;i++)d.p[PF[i]]=num(st[PF[i]]);
+  for(k in st)if(own(st,k)&&!TOP[k]&&st[k]!==undefined)d.xt[k]=JSON.stringify(st[k]);
+  st.groups.forEach(function(g,n){d.g[khoaId(g.id)]=gDoc(g,n)});
+  st.entries.forEach(function(e,n){d.e[khoaId(e.id)]=eDoc(e,n)});
+  return d}
+function dsSong(m,hl){var a=[],k;if(laObj(m))for(k in m)if(own(m,k)&&laObj(m[k])&&m[k].x!==true&&hl(m[k]))a.push({k:k,v:m[k]});
+  a.sort(function(x,y){return num(x.v.o)-num(y.v.o)||(x.k<y.k?-1:x.k>y.k?1:0)});return a}
+function napJ(o,j){var k;if(laObj(j))for(k in j)if(own(j,k)&&typeof j[k]==='string'&&!own(o,k)){try{o[k]=JSON.parse(j[k])}catch(e){}}}
+/* doc ⇒ phiếu: CÙNG 1 hàm ở mọi máy ⇒ cùng doc là cùng phiếu, từng chữ */
+function stTuDoc(rid,v){
+  var st={id:rid,createdAt:num(v.ca)||0,customer:{name:'',phone:'',note:''},flock:null,groups:[],entries:[],fee:0,deposit:0,oldDebt:0,paid:0,costPrice:0,dirty:v.d===true,sample:false},i,k,c=laObj(v.c)?v.c:{},p=laObj(v.p)?v.p:{};
+  for(i=0;i<CF.length;i++)st.customer[CF[i]]=str(c[CF[i]]);
+  var fl=jp(v.fl);st.flock=laObj(fl)?fl:null;
+  for(i=0;i<PF.length;i++)st[PF[i]]=num(p[PF[i]]);
+  if(laObj(v.xt))for(k in v.xt)if(own(v.xt,k)&&!TOP[k]&&typeof v.xt[k]==='string'&&v.xt[k]!==''){try{st[k]=JSON.parse(v.xt[k])}catch(e){}}
+  dsSong(v.g,function(x){return typeof x.i==='string'&&x.i!==''}).forEach(function(a){var x=a.v,g={id:x.i},t=laObj(x.tare)?x.tare:{},j;
+    for(j=0;j<GF.length;j++)g[GF[j]]=gVal(GF[j],x[GF[j]]);
+    g.tare={mode:str(t.mode)||'none',perMa:num(t.perMa),nLong:num(t.nLong),kgLong:num(t.kgLong),total:num(t.total)};napJ(g.tare,x.tj);napJ(g,x.j);
+    st.groups.push(g)});
+  if(!st.groups.length)st.groups.push({id:'g1',name:'Gà loại 1',price:0,haoPct:0,truCon:0,truKg:0,tare:{mode:'none',perMa:0,nLong:0,kgLong:0,total:0}});
+  var co={};st.groups.forEach(function(g){co[g.id]=1});
+  dsSong(v.e,function(x){return typeof x.i==='string'&&x.i!==''&&num(x.w)>0}).forEach(function(a){var x=a.v,e={id:x.i,gid:str(x.gid),kind:x.kind==='b'?'b':'h',w:num(x.w),con:num(x.con),at:num(x.at)};
+    if(!co[e.gid])e.gid=st.groups[0].id;   /* loại gà vừa bị xoá ở máy khác đúng lúc máy này cân vào: mã vẫn hiện (ở loại đầu), không mất ký nào */
+    napJ(e,x.j);st.entries.push(e)});
+  try{migrate(st)}catch(e){}
+  return st}
+/* ghi vào cây theo đường dẫn */
+function datP(o,path,v){var i,c=o;for(i=0;i<path.length-1;i++){if(!laObj(c[path[i]]))c[path[i]]={};c=c[path[i]]}c[path[path.length-1]]=v}
+function layP(o,path){var i,c=o;for(i=0;i<path.length;i++){if(!laObj(c))return undefined;c=c[path[i]]}return c}
+/* gộp như Firestore merge (ô con nằm trong map được gộp, không thay cả map) */
+function apVa(d,p){d=laObj(d)?d:{};var k;for(k in p)if(own(p,k)){if(laObj(p[k])&&laObj(d[k]))apVa(d[k],p[k]);else d[k]=clone(p[k])}return d}
+function maxO(m){var x=-1,k;if(laObj(m))for(k in m)if(own(m,k)&&laObj(m[k])&&num(m[k].o)>x)x=num(m[k].o);return x}
+/* phiếu trên máy so với bản chung ⇒ đúng các ô đã đổi (nM = số mã cân mới thêm) */
+function vaPatch(b,st){
+  var P={},n=0,nM=0,i,k,c=laObj(b.c)?b.c:{},p=laObj(b.p)?b.p:{},xt=laObj(b.xt)?b.xt:{},v;
+  function d(path,val){datP(P,path,val);n++}
+  for(i=0;i<CF.length;i++){v=str(st.customer&&st.customer[CF[i]]);if(v!==str(c[CF[i]]))d(['c',CF[i]],v)}
+  v=st.flock?JSON.stringify(st.flock):'';if(v!==str(b.fl))d(['fl'],v);
+  for(i=0;i<PF.length;i++){v=num(st[PF[i]]);if(v!==num(p[PF[i]])||!own(p,PF[i]))d(['p',PF[i]],v)}
+  v=st.dirty===true;if(v!==(b.d===true))d(['d'],v);
+  for(k in st)if(own(st,k)&&!TOP[k]&&st[k]!==undefined){v=JSON.stringify(st[k]);if(v!==xt[k])d(['xt',k],v)}
+  for(k in xt)if(own(xt,k)&&xt[k]!==''&&!(own(st,k)&&st[k]!==undefined&&!TOP[k]))d(['xt',k],'');
+  function soMap(ds,m,tao,so){
+    var co={},o=maxO(m);
+    ds.forEach(function(x){var kk=khoaId(x.id),bx=laObj(m)?m[kk]:null;co[kk]=1;
+      if(!laObj(bx)||bx.x===true){var nx=tao(x,++o);if(laObj(bx)&&num(bx.o)>=0&&bx.i===nx.i)nx.o=num(bx.o);d([so,kk],nx);if(so==='e')nM++;return}
+      var nx2=tao(x,num(bx.o)),f;
+      for(f in nx2)if(own(nx2,f)&&f!=='o'&&f!=='x'){
+        if(laObj(nx2[f])){var bf=laObj(bx[f])?bx[f]:{},g;for(g in nx2[f])if(own(nx2[f],g)&&nx2[f][g]!==bf[g])d([so,kk,f,g],nx2[f][g])}
+        else if(nx2[f]!==bx[f])d([so,kk,f],nx2[f])}
+      if(laObj(bx.j)&&!laObj(nx2.j))for(f in bx.j)if(own(bx.j,f)&&bx.j[f]!=='')d([so,kk,'j',f],'')});
+    if(laObj(m))for(var kk2 in m)if(own(m,kk2)&&laObj(m[kk2])&&m[kk2].x!==true&&!co[kk2])d([so,kk2,'x'],true)}
+  soMap(st.groups,b.g,gDoc,'g');
+  soMap(st.entries,b.e,eDoc,'e');
+  return{P:P,n:n,nM:nM}}
+function kLech(b){return laObj(b)&&own(b,'ad')&&num(b.ad)!==num(cfg.autoDec)&&str(b.by)!==MAY}
+function kChuan(k){k=laObj(k)?k:{};var g=str(k.g);try{if(!grp(g))g=state.groups[0].id}catch(e){}return{w:str(k.w),c:str(k.c),f:k.f==='c'?'c':'w',k:k.k==='b'?'b':'h',g:g,l:str(k.l)}}   /* mặt cân dạng chuẩn (so cho đúng, không lệch vì cách ghi) */
+function kPatchRaw(){var b=kChuan(S.base?S.base.k:null),a=kDoc(),f;for(f in a)if(own(a,f)&&a[f]!==b[f])return true;return false}
+/* mở lại sau khi tắt màn hình / đóng Cân Gà: mặt cân so 3 chiều — ô nào máy này bấm khác bản chung lần trước thì giữ của máy này, còn lại lấy của máy chủ (không đẩy số cũ về máy đang cân) */
+function kGop(goc,vk){var a=kDoc(),s=kChuan(vk),b=goc?kChuan(goc.k):null,m={},f,
+    giu=!b&&!(laObj(vk)&&str(vk.by)&&str(vk.by)!==MAY);   /* không có bản chung: giữ của máy này chỉ khi máy này bấm sau cùng (hoặc chưa ai bấm) */
+  for(f in a)if(own(a,f))m[f]=b?(a[f]!==b[f]?a[f]:s[f]):(giu?a[f]:s[f]);if(laObj(vk)){if(own(vk,'ad'))m.ad=vk.ad;if(own(vk,'by'))m.by=vk.by}return m}
+function kPatch(){var b0=S.base&&laObj(S.base.k)?S.base.k:{};if(kLech(b0))return null;   /* máy kia đang để "tự đặt dấu phẩy" khác máy này (cài đặt chưa kịp giống) ⇒ tạm không gửi số đang bấm */
+  var b=kChuan(b0),a=kDoc(),p={},n=0,f;for(f in a)if(own(a,f)&&a[f]!==b[f]){p[f]=a[f];n++}if(!n)return null;p.ad=num(cfg.autoDec);p.by=MAY;return p}
+function laMaMoi(st){return !st||st.sample===true||!ID_OK.test(String(st.id||''))}
+
+/* ═════════ GHI LÊN MÁY CHỦ ═════════ */
+function ghiPhieu(rid,patch,merge){
+  var n=S.net;if(!n||typeof n.ghiPhieu!=='function')return;
+  patch.by=MAY;S.bay++;S.bayLuc=Date.now();
+  var p;try{p=n.ghiPhieu(rid,patch,merge)}catch(e){p=Promise.reject(e)}
+  p.then(function(){S.bay=Math.max(0,S.bay-1)},function(e){S.bay=Math.max(0,S.bay-1);xuLyLoi(e,'ghi')});
+}
+function henQuet(ms){if(S.hen)return;S.hen=setTimeout(function(){S.hen=0;try{quet()}catch(e){}},ms||0)}
+/* soát thay đổi trên máy này ⇒ gửi đúng ô đã đổi */
+function quet(){
+  if(!S.nghe||!S.daCo||S.ras)return;
+  if(!state||!validState(state)||laMaMoi(state))return;
+  if(state.id!==S.ptr){doiPhieu();return}
+  if(!S.base)return;
+  var P=vaPatch(S.base,state),kp=soMayOn()>0?kPatch():null,now=Date.now();   /* số đang bấm chỉ gửi khi có máy khác đang mở xem */
+  if(P.n||kp){
+    var patch=P.P;if(kp)patch.k=kp;
+    if(P.n)patch.mo=true;                      /* máy này còn sửa phiếu ⇒ phiếu mở lại (máy khác thấy) */
+    if(P.nM)S.canLuc=now;
+    if(kp&&(own(kp,'w')||own(kp,'c')))S.goLuc=now;
+    ghiPhieu(S.ptr,patch,true);S.base=apVa(S.base,patch);
+  }
+  quetBT();
+}
+/* máy này vừa chuyển sang phiếu khác (Phiếu mới / Xoá hết / mở phiếu trong Sổ / lấy lại phiếu vừa xoá / nơi khác trên máy ghi) */
+function doiPhieu(){
+  var cu=S.ptr,moi=String(state.id);
+  if(laMaMoi(state)){return}
+  var dong=cu&&cu!==moi&&S.mo[cu];
+  S.ptr=moi;S.bao=null;S.srv=null;
+  var v=S.mo[moi];
+  if(v){S.base=clone(v);S.base.__rid=moi;apDungView(v,true)}  /* phiếu đó đang mở ở máy khác ⇒ vào chung, không ghi đè */
+  else{var d=docMoi(state,cu&&cu!==moi?cu:'');ghiPhieu(moi,d,false);S.base=clone(d);S.base.__rid=moi}
+  if(dong)ghiPhieu(cu,{mo:false},true);   /* đóng phiếu cũ SAU khi đã tạo phiếu mới: máy khác thấy phiếu cũ đóng là đã thấy phiếu nối tiếp */
+  luuP();canDoc();veNut();veChon();
+}
+
+/* ═════════ NHẬN TỪ MÁY CHỦ ═════════ */
+function viewPtr(){return S.ptr?(own(S.mo,S.ptr)?S.mo[S.ptr]:(S.docId===S.ptr?S.docPtr:undefined)):undefined}
+function nhanMo(ds,meta){
+  var mo={},mp={};
+  ds.forEach(function(x){if(x&&ID_OK.test(x.id)&&laObj(x.d)){mo[x.id]=x.d;mp[x.id]=!!x.p}});
+  S.mo=mo;S.moP=mp;S.moCache=!!meta.cache;
+  if(!meta.cache)S.daCo=true;
+  canDoc();xuLy(!!meta.cache);
+}
+function canDoc(){
+  var can=S.nghe&&S.daCo&&!!S.ptr&&!own(S.mo,S.ptr);
+  if(can&&S.docId!==S.ptr){
+    tatDoc();var id=S.ptr;S.docId=id;S.docPtr=undefined;
+    S.huyDoc=S.net.ngheDoc(id,function(d,meta){if(S.docId!==id||!S.nghe)return;if(meta.cache&&d==null)return;S.docPtr=d?d:null;S.docP=!!meta.pending;xuLy(!!meta.cache)},function(e){xuLyLoi(e,'doc')});
+  }else if(!can&&S.docId)tatDoc();
+}
+function tatDoc(){var h=S.huyDoc;S.huyDoc=null;S.docId='';S.docPtr=undefined;if(h){try{h()}catch(e){}}}
+function dangCho(){return S.ptr&&own(S.moP,S.ptr)?S.moP[S.ptr]:!!S.docP}
+function xuLy(cache){
+  if(!S.nghe)return;
+  if(S.ras){
+    if(cache||!S.daCo)return;
+    if(!S.ptr||!state||state.id!==S.ptr){
+      S.ras=false;S.srv=null;
+      if(state&&validState(state)&&!laMaMoi(state)&&(S.ptr||!billBlank()))doiPhieu();else{S.ptr='';S.base=null;luuP()}
+    }else{
+      var v0=viewPtr();if(v0===undefined){canDoc();return}
+      S.ras=false;
+      if(v0===null){if(!billBlank()){var dn=docMoi(state,'');ghiPhieu(S.ptr,dn,false);S.base=clone(dn);S.base.__rid=S.ptr}else{S.ptr='';S.base=null;luuP()}}
+      else hoaGiai(v0);
+    }
+  }else if(S.ptr){
+    var v=viewPtr();
+    if(v){
+      if(S.bay>0&&!dangCho()&&Date.now()-S.bayLuc<4000){if(!S.hoan)S.hoan=setTimeout(function(){S.hoan=0;if(S.nghe&&!S.loi)xuLy(S.moCache)},300);}   /* lệnh ghi đang bay mà doc hết "chờ": đợi xem có bị máy chủ từ chối không */
+      else{apDung(v);if(!cache&&!dangCho())luuSrv(v)}
+    }
+  }
+  if(!cache&&S.daCo&&!S.ras)theo();
+  veNut();veChon();
+}
+/* mở lại sau khi tắt app / mất mạng: so 3 chiều (bản chung lần trước · máy này · máy chủ) */
+function hoaGiai(v){
+  var goc=S.srv&&S.srv.__rid===S.ptr?S.srv:null,P=vaPatch(goc||v,state).P,giu={},n=0,k,kk;
+  function doiXa(pth){return !!goc&&onDinh(layP(goc,pth))!==onDinh(layP(v,pth))}   /* máy khác đã sửa chỗ đó trong lúc máy này vắng */
+  for(k in P)if(own(P,k)){
+    if((k==='e'||k==='g')&&laObj(P[k])){
+      for(kk in P[k])if(own(P[k],kk)){var it=P[k][kk],xoa=laObj(it)&&it.x===true;
+        if(doiXa([k,kk]))continue;                 /* mã / loại gà máy khác vừa sửa ⇒ giữ bản máy khác (kể cả khi máy này xoá) */
+        if(!goc&&xoa)continue;                     /* không có bản chung ⇒ không xoá thứ đang có trên máy chủ */
+        datP(giu,[k,kk],it);n++}
+    }else if(laObj(P[k])){for(kk in P[k])if(own(P[k],kk)){if(doiXa([k,kk]))continue;datP(giu,[k,kk],P[k][kk]);n++}}
+    else{if(doiXa([k]))continue;giu[k]=P[k];n++}
+  }
+  S.base=clone(v);S.base.__rid=S.ptr;
+  if(n){giu.mo=true;ghiPhieu(S.ptr,giu,true);S.base=apVa(S.base,giu)}
+  apDungView(S.base,true,kGop(goc,v.k));
+  var kp=soMayOn()>0?kPatch():null;if(kp){var gk={k:kp};ghiPhieu(S.ptr,gk,true);S.base=apVa(S.base,gk)}
+}
+function apDung(v){if(S.base&&state&&state.id===S.ptr&&vaPatch(S.base,state).n>0){henQuet(0);return}apDungView(v,false)}
+function apDungView(v,moi,kOv){
+  var st=stTuDoc(S.ptr,v),cu=state,doi=!cu||onDinh(cu)!==onDinh(st),kChua=!moi&&!!S.base&&kPatchRaw();   /* máy này đang bấm dở chưa gửi ⇒ giữ mặt cân của máy này */
+  S.base=clone(v);S.base.__rid=S.ptr;
+  if(doi){state=st;daGhi=true;try{saveState()}finally{daGhi=false}}
+  var dk=kChua?{doi:false,g:false,l:false,bt:false}:apK(kOv||v.k),bt=laObj(v.bt)?onDinh(v.bt):'';
+  if(bt!==S.btXem){S.btXem=bt;S.btNhan=Date.now();dk.bt=true}
+  if(doi||dk.doi||dk.bt||moi)veLai(doi,dk,moi);
+  if(doi&&!moi&&cu)noiMoi(cu,st);
+}
+function apK(k){
+  var r={doi:false,g:false,l:false,bt:false};if(!laObj(k)||!state)return r;
+  var w=str(k.w),c=str(k.c),f=k.f==='c'?'c':'w',kd=k.k==='b'?'b':'h',g=str(k.g),l=str(k.l);
+  if(kLech(k))return r;                                           /* cài đặt dấu phẩy 2 máy chưa kịp giống nhau ⇒ chưa lấy mặt cân (tránh hiểu sai 486 / 48,6) */
+  if(!grp(g))g=state.groups[0].id;
+  if(K.w!==w){K.w=w;r.doi=true}if(K.c!==c){K.c=c;r.doi=true}if(K.field!==f){K.field=f;r.doi=true}if(K.kind!==kd){K.kind=kd;r.doi=true}
+  if(K.gid!==g){K.gid=g;r.doi=true;r.g=true}if(K.lastId!==l){K.lastId=l;r.doi=true;r.l=true}
+  return r}
+var daGhi=false;
+/* vẽ lại phần đang hiện — không đóng hộp đang mở, không cắt ngang ô đang gõ */
+function trong(sel){var a=D.activeElement,el=D.querySelector(sel);return !!(a&&el&&el.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
+function veLai(doi,dk,moi){
+  try{
+    if(curTab==='can'){if(doi||dk.g||dk.l||moi)veCan();else if(dk.doi||dk.bt)renderScale()}
+    else if(curTab==='tien'){if(doi||moi){if(trong('#tab-tien'))vaTien();else renderTien()}}
+    else if(curTab==='phieu'){if(doi||moi){var y=W.pageYOffset;renderPhieu();try{W.scrollTo(0,y)}catch(e){}}}
+    if(doi||moi)capWho();
+    if(modalKind==='ded'){var el=D.getElementById('d-gid');if(el&&!grp(el.value))closeModal();else{try{dedPaint()}catch(e){}}}
+    if(modalKind==='cgt2')veBangDong();
+  }catch(e){}
+}
+function veCan(){var ls=$('#list'),y=ls?ls.scrollTop:0,day=ls?ls.scrollHeight-ls.clientHeight-ls.scrollTop<40:true;renderCan();ls=$('#list');if(ls)ls.scrollTop=day?ls.scrollHeight:y}
+function capWho(){var w=$('#who');if(!w||!state)return;try{var c=compute(state,cfg),t=(state.customer.name?state.customer.name+' · ':'')+fmtD(c.goodsR);if(w.textContent!==t)w.textContent=t}catch(e){}}
+function vaTien(){
+  var tab=$('#tab-tien');if(!tab)return;
+  var ids=Array.prototype.map.call(tab.querySelectorAll('input[data-k="g.name"]'),function(x){return x.getAttribute('data-gid')}).join('|');
+  if(ids!==state.groups.map(function(g){return g.id}).join('|'))S.veTienSau=true;
+  Array.prototype.forEach.call(tab.querySelectorAll('input[data-k]'),function(t){
+    if(t===D.activeElement)return;var k=t.getAttribute('data-k'),a=k.split('.')[0],b=k.split('.')[1],v=null;
+    if(a==='c')v=str(state.customer[b]);else if(a==='g'){var g=grp(t.getAttribute('data-gid'));if(!g)return;v=b==='name'?str(g.name):mval(g.price)}else if(a==='p')v=mval(state[b]);
+    if(v!==null&&t.value!==v)t.value=v});
+  var fs=tab.querySelector('select[data-k="c.flock"]');if(fs&&fs!==D.activeElement){var fv=state.flock?state.flock.id:'';if(fs.value!==fv)fs.value=fv}
+  S.veTienSau=true;try{updateTien();renderDebt()}catch(e){}
+}
+/* đọc to mã cân vừa tới từ máy khác (khi bật Đọc to số kg) */
+function noiMoi(cu,st){
+  try{if(!cfg.speak||D.hidden||cu.id!==st.id)return;var co={};cu.entries.forEach(function(e){co[e.id]=1});
+    var a=st.entries.filter(function(e){return !co[e.id]});if(!a.length||a.length>3)return;
+    a.forEach(function(e){speak((e.kind==='b'?'bì ':'')+kgSay(e.w),false)})}catch(e){}
+}
+
+/* ═════════ THEO PHIẾU ═════════ */
+function ban(){var n=Date.now(),a=D.activeElement;return n-S.canLuc<T.ban||n-S.goLuc<T.banGo||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^cgt2/.test(a.id||''))}
+function dsMo(){var a=[],id;for(id in S.mo)if(own(S.mo,id))a.push({id:id,v:S.mo[id]});return a}
+function moiNhat(a){return a.slice().sort(function(x,y){return num(y.v.t)-num(x.v.t)||(x.id<y.id?-1:1)})[0]||null}
+function theo(){
+  if(!S.daCo||S.ras||!state)return;
+  var a=dsMo();
+  if(!S.ptr){
+    if(laMaMoi(state)||billBlank()){var m=moiNhat(a);if(m)chuyen(m.id,'dau')}
+    else doiPhieu();
+    return;
+  }
+  var v=viewPtr();if(v===undefined)return;
+  var nx=a.filter(function(x){return x.id!==S.ptr&&str(x.v.tu)===S.ptr}).sort(function(x,y){return num(y.v.ca)-num(x.v.ca)||num(y.v.t)-num(x.v.t)||(x.id<y.id?-1:1)})[0];
+  if(nx){if(ban())S.bao={loai:'moi',id:nx.id,by:str(nx.v.by)};else chuyen(nx.id,'moi');return}
+  if(S.bao&&S.bao.loai==='moi'&&!own(S.mo,S.bao.id))S.bao=null;
+  if(v===null||v.mo===false){
+    if(!S.dongLuc||S.dongId!==S.ptr){S.dongLuc=Date.now();S.dongId=S.ptr}
+    if(!ban()&&Date.now()-S.dongLuc>4000){var by=v?str(v.by):'',cung=a.filter(function(x){return str(x.v.by)===by}),m2=moiNhat(cung.length?cung:a);if(m2&&m2.id!==S.ptr){chuyen(m2.id,'dong');return}}
+    if(v===null&&state.id===S.ptr&&!laMaMoi(state)&&!billBlank()){var dn=docMoi(state,'');ghiPhieu(S.ptr,dn,false);S.base=clone(dn);S.base.__rid=S.ptr}
+    return;
+  }
+  if(!S.ghim&&!ban()){var h=moiNhat(a);if(h&&h.id!==S.ptr&&num(h.v.t)-num(v.t)>T.auto&&nowSv()-num(v.t)>T.auto)chuyen(h.id,'nong')}
+}
+function chuyen(rid,why){
+  var v=S.mo[rid];if(!v)return;
+  if(S.ptr&&state&&state.id===S.ptr)quet();
+  /* phiếu đang xem chưa lưu vào Sổ mà sắp rời màn hình ⇒ giữ tạm 24 giờ ở "Lấy lại phiếu vừa xoá" như Xoá hết */
+  try{if(state&&!state.sample&&state.id!==rid&&state.entries.length&&state.dirty===true)lsSet(KT,{at:Date.now(),state:JSON.parse(JSON.stringify(state))})}catch(e){}
+  S.ptr=rid;if(why==='chon')S.ghim=true;S.bao=null;S.srv=null;
+  apDungView(v,true);
+  luuP();canDoc();veNut();veChon();
+  if(why!=='dau'&&why!=='chon')toast('📡 Đang theo phiếu: '+moTa(rid,v));
+}
+
+/* ═════════ CÂN BLUETOOTH CỦA MÁY KHÁC ═════════ */
+function soMayOn(){var n=0,id;for(id in S.may)if(own(S.may,id)&&num(S.may[id].t)>=nowSv()-T.online)n++;return n}
+function quetBT(){
+  if(!S.nghe||!S.ptr||!S.base||!state||state.id!==S.ptr)return;
+  var b=laObj(S.base.bt)?S.base.bt:{},xem=soMayOn()>0,on=false,lv=null,st=false;
+  try{on=!!BT.on;lv=on?btLive():null;st=!!BT.stable}catch(e){on=false}
+  if(!xem&&!(b.on===true&&str(b.by)===MAY))return;
+  var muon=on&&xem,key=muon?((lv===null?-1:Math.round(lv/10)*10)+'|'+st):'off',now=Date.now();
+  if(!muon&&!(b.on===true&&str(b.by)===MAY))return;
+  if(key===S.btKey&&(!muon||now-S.btLuc<T.btNhip))return;
+  if(muon&&now-S.btLuc<T.bt){if(!S.btHen)S.btHen=setTimeout(function(){S.btHen=0;quetBT()},T.bt-(now-S.btLuc)+10);return}
+  var p={bt:{on:muon,v:muon?(lv===null?-1:Math.round(lv/10)*10):-1,s:muon&&st,by:MAY,n:now}};
+  ghiPhieu(S.ptr,p,true);S.base=apVa(S.base,p);S.btKey=key;S.btLuc=now;
+}
+function btXa(){var b=S.nghe&&S.base?S.base.bt:null;try{if(!laObj(b)||b.on!==true||str(b.by)===MAY||BT.on)return null}catch(e){return null}return Date.now()-S.btNhan<T.btTuoi?b:null}
+function veCanXa(){
+  var b=btXa(),dw=$('#dispW');if(!b||!dw||K.w)return;
+  var lv=num(b.v)<0?null:num(b.v),n=state.sample?1:state.entries.filter(function(e){return e.kind!=='b'&&e.gid===K.gid}).length+1;
+  dw.textContent=lv===null?'—':fmtKg(lv);
+  var lb=$('#lblW');if(lb)lb.textContent=(K.kind==='b'?'Cân bì rỗng':'Mã cân thứ '+n)+' · '+(lv===null?'chờ cân gửi số…':(b.s?'ĐỨNG SỐ':'đang dao động'))+' · cân của '+tenCua(str(b.by));
+  var sc=$('#scale');if(sc)sc.className='scale'+(lv!==null&&b.s?' steady':'');
+}
+
+/* ═════════ MÁY ĐANG MỞ (dấu "đang mở" 4 phút / lần) ═════════ */
+function tenCua(may){if(may===MAY)return'máy này';var d=S.may[may];return d&&d.ten?d.ten:'máy khác'}
+function ping(){
+  if(!S.nghe||!S.net)return;
+  var d={ten:tenMay(),sid:S.ptr||'',dang:Date.now()-S.canLuc<2*T.ban,n:state&&!state.sample?state.entries.length:0};
+  if(!S.donCu){S.donCu=true;d.s='';d.k='';d.cf='';d.ql=false;d.luu=false}   /* bản [CGT1] từng gửi phiếu vào đây — dọn cho nhẹ */
+  S.pingLuc=Date.now();S.pingKey=d.ten+'|'+d.sid+'|'+d.dang;
+  try{S.net.ghiMay(MAY,d).then(null,function(e){xuLyLoi(e,'may')})}catch(e){}
+}
+function nhanMay(ds,meta){
+  var m={};
+  ds.forEach(function(x){if(!x||!MAY_OK.test(x.id)||!laObj(x.d))return;
+    if(x.id===MAY){if(!x.p&&!meta.cache&&num(x.d.t)>0&&!S.svCo){S.svOff=num(x.d.t)-Date.now();S.svCo=true}return}
+    m[x.id]=x.d});
+  S.may=m;veNut();veChon();if(modalKind==='cgt2')veBangDong();
+}
+
+/* ═════════ NỐI / NGẮT ═════════ */
+function coTheChay(){return !!S.net&&!!S.net.san&&!!S.uid&&CAI.dongbo&&!S.loi}
+function nenNghe(){return coTheChay()&&!D.hidden&&moCan()}
+function capNhatNghe(){if(nenNghe()){if(!S.nghe)batNghe()}else if(S.nghe)tatNghe()}
+function batNghe(){
+  var n=S.net,uid=S.uid;if(!n)return;
+  S.nghe=true;S.donCu=false;S.daCo=false;S.moCache=true;S.mo={};S.moP={};S.ras=true;S.bay=0;S.caiCo=false;SO.daCo=false;SO.sv={};SO.co=null;SO.cho={};
+  napP();
+  try{
+    S.huy.push(n.ngheMo(function(ds,meta){if(S.uid!==uid||!S.nghe)return;nhanMo(ds,meta)},function(e){xuLyLoi(e,'mo')}));
+    S.huy.push(n.ngheMay(function(ds,meta){if(S.uid!==uid||!S.nghe)return;nhanMay(ds,meta)},function(e){xuLyLoi(e,'may')}));
+    if(S.app==='cgp'){
+      S.huy.push(n.ngheCai('cg',function(d,meta){if(S.uid!==uid||!S.nghe)return;nhanCai(d,meta)},function(e){xuLyLoi(e,'cai')}));
+      S.huy.push(n.ngheSo(SO.base&&SO.t?SO.t-10*6e4:0,function(ds,meta){if(S.uid!==uid||!S.nghe)return;nhanSo(ds,meta)},function(e){xuLyLoi(e,'so')}));
+    }
+  }catch(e){xuLyLoi(e,'nghe');return}
+  ping();veNut();
+  setTimeout(function(){try{donCu()}catch(e){}},20000);
+}
+function donCu(){
+  if(!S.nghe||!S.net||typeof S.net.donPhieuCu!=='function')return;
+  var k=kP('_don'),cu=num(lsG(k));if(Date.now()-cu<20*36e5)return;lsS(k,String(Date.now()));
+  S.net.donPhieuCu(3*864e5,S.ptr).then(function(n){dbg('dọn phiếu cũ',n)},function(){});
+}
+function tatNghe(){
+  var h=S.huy;S.huy=[];S.nghe=false;S.daCo=false;S.ras=false;tatDoc();
+  h.forEach(function(f){try{if(typeof f==='function')f()}catch(e){}});
+  if(S.srvHen){clearTimeout(S.srvHen);S.srvHen=0;if(S.uid&&S.srv&&S.srv.__rid===S.ptr)lsS(kP('_s'),JSON.stringify(S.srv))}
+  luuSo(true);veNut();veChon();
+}
+function xuLyLoi(e,o){
+  var c=String((e&&(e.code||e.message))||e||'loi');
+  S.loi=/permission|denied|unauthenticated/i.test(c)?'quyen':'loi';S.loiChu=c.slice(0,80);S.loiLuc=Date.now();
+  try{console.warn('[CGT2] tạm ngưng đồng bộ ('+o+'): '+c)}catch(x){}
+  tatNghe();
+}
+
+/* ═════════ CÂN GÀ PRO: ĐỒNG BỘ CÀI ĐẶT (Gà Nòi / QTC: khối [DB1] lo) ═════════ */
+function kvMay(){var o={},k;for(k in cfg)if(own(cfg,k)&&cfg[k]!==undefined&&/^[A-Za-z0-9_]{1,40}$/.test(k))o[k]=JSON.stringify(cfg[k]);return o}
+function nhanCai(d,meta){
+  if(meta.cache&&!S.caiCo)return;
+  var R=d&&laObj(d.kv)?d.kv:(d==null?{}:null);if(R===null)return;
+  var lan1=!S.caiCo;S.caiCo=true;
+  var B=S.caiBase,L=kvMay(),doi={},n=0,k,nb={};
+  for(k in R)if(own(R,k)&&typeof R[k]==='string'){nb[k]=R[k];
+    if(L[k]===R[k])continue;
+    if(!B||L[k]===B[k]||L[k]===undefined){doi[k]=R[k];n++}}
+  if(B)for(k in B)if(own(B,k)&&!own(nb,k))nb[k]=B[k];
+  S.caiBase=nb;luuCaiBase();
+  if(n)apCai(doi);
+  if(lan1||!meta.pending)quetCai();
+}
+function apCai(doi){
+  var o={},k,cu=cfg;for(k in cfg)if(own(cfg,k))o[k]=cfg[k];
+  for(k in doi)if(own(doi,k)){try{o[k]=JSON.parse(doi[k])}catch(e){}}
+  cfg=Object.assign({},CFG0,o);if(!cfg.theme)cfg.theme=EMBED?'dark':'auto';
+  daGhi=true;try{saveCfg()}finally{daGhi=false}
+  try{applyTheme()}catch(e){}
+  try{if(!!cu.wake!==!!cfg.wake){if(cfg.wake)wake();else unwake()}}catch(e){}
+  if(num(cu.autoDec)!==num(cfg.autoDec))K.w='';
+  try{if(modalKind==='')veLaiCai();else S.veCaiSau=true}catch(e){}
+}
+function veLaiCai(){
+  if(trong('#tab-'+curTab)){S.veCaiSau=true;return}
+  S.veCaiSau=false;
+  if(curTab==='can')veCan();else if(curTab==='phieu'){var y=W.pageYOffset;renderPhieu();try{W.scrollTo(0,y)}catch(e){}}else showTab(curTab);
+}
+function quetCai(){
+  if(!S.nghe||!S.caiCo||S.app!=='cgp'||!S.net)return;
+  var L=kvMay(),B=S.caiBase||{},p={},n=0,k;
+  for(k in L)if(own(L,k)&&L[k]!==B[k]){p[k]=L[k];n++}
+  if(!n)return;
+  try{S.net.ghiCai('cg',{kv:p,by:MAY}).then(null,function(e){xuLyLoi(e,'cai')})}catch(e){return}
+  for(k in p)if(own(p,k))B[k]=p[k];S.caiBase=B;luuCaiBase();
+}
+
+/* ═════════ CÂN GÀ PRO: ĐỒNG BỘ SỔ PHIẾU ĐÃ LƯU (cả phiếu đã vào kho lưu trữ) ═════════
+   canga_truc/{uid}/so/{mã phiếu} = { s: phiếu (JSON), h: mã băm, xoa: dấu xoá } · base: mã phiếu → mã băm lần đồng bộ trước.
+   Chỉ coi là XOÁ khi phiếu đang có trên máy (sổ hoặc kho) rồi biến mất ≥ 8 giây, kho đã nạp lại ⇒ phiếu chỉ chuyển vào kho lưu trữ
+   (hay app khác trên máy đang chuyển) KHÔNG bao giờ bị hiểu nhầm là xoá. */
+var SO={sv:{},daCo:false,base:null,t:0,co:null,cho:{},xoa:{},hen:0,dang:0,hang:[],trong:{},bo:{},hc:null,luuHen:0,khoLuc:0,khoXin:0};
+function nhanSo(ds,meta){
+  ds.forEach(function(x){if(!x||!ID_OK.test(x.id)||!laObj(x.d))return;SO.sv[x.id]=x.d;if(!x.p&&num(x.d.t)>SO.t)SO.t=num(x.d.t)});
+  if(!meta.cache)SO.daCo=true;
+  henSo(400);
+}
+function henSo(ms){if(SO.hen)return;SO.hen=setTimeout(function(){SO.hen=0;try{xuLySo()}catch(e){try{console.warn('[CGT2] sổ',e)}catch(x){}}},ms)}
+function luuSo(ngay){
+  function ghi(){SO.luuHen=0;if(S.uid&&SO.base)lsS(kP('_so'),JSON.stringify({b:SO.base,t:SO.t}))}
+  if(ngay){if(SO.luuHen){clearTimeout(SO.luuHen);ghi()}return}
+  if(!SO.luuHen)SO.luuHen=setTimeout(ghi,3000);
+}
+function maLoc(){
+  if(SO.hc&&SO.hc.a===hist&&SO.hc.n===hist.length)return SO.hc.m;
+  var m={};hist.forEach(function(h){if(h&&typeof h.id==='string'&&ID_OK.test(h.id))m[h.id]=khoMa(h)});
+  SO.hc={a:hist,n:hist.length,m:m};return m;
+}
+function recTuDoc(id,r){var x=jp(r&&r.s);if(!laObj(x)||x.id!==id||!validState(x.state)||!laObj(x.sum))return null;try{migrate(x.state)}catch(e){return null}return x}
+function dbg(){try{if(W.__CGT2_DBG__)console.log.apply(console,['[CGT2]'].concat([].slice.call(arguments)))}catch(e){}}
+function histDat(id,rec){dbg('so: nhận phiếu',id);var a=hist.filter(function(x){return x.id!==id});a.push(rec);hist=a;SO.hc=null}
+function histXoa(id){dbg('so: xoá theo máy khác',id);hist=hist.filter(function(x){return x.id!==id});SO.hc=null}
+function histLay(id){for(var i=0;i<hist.length;i++)if(hist[i].id===id)return hist[i];return null}
+function xuLySo(){
+  if(!S.nghe||!SO.daCo||S.app!=='cgp')return;
+  if(KHO.ok===null){henSo(1500);return}
+  try{syncHist()}catch(e){}
+  var B=SO.base||(SO.base={}),loc=maLoc(),kho=KHO.ok===true?KHO.map:{},id,doiH=false,xoaKho=[],gui={},now=Date.now();
+  for(id in SO.sv)if(own(SO.sv,id)){
+    var r=SO.sv[id],b=B[id],lh=loc[id],a=own(kho,id)?kho[id]:null,rh=str(r.h);
+    if(r.xoa===true){
+      delete SO.xoa[id];
+      if(lh!==undefined){if(b===undefined||b==='x'||lh===b){histXoa(id);doiH=true;B[id]='x'}else gui[id]=1}
+      else{if(a)xoaKho.push(id);B[id]='x'}
+      continue;
+    }
+    if(!rh)continue;
+    if(lh!==undefined){
+      if(lh===rh){B[id]=rh;continue}
+      if(b!==undefined&&lh===b){var x1=recTuDoc(id,r);if(x1){histDat(id,x1);doiH=true;B[id]=rh}continue}
+      if(b===rh){gui[id]=1;continue}
+      var x2=recTuDoc(id,r),lr=histLay(id);
+      if(x2&&(!lr||num(x2.savedAt)>num(lr.savedAt))){histDat(id,x2);doiH=true;B[id]=rh}else gui[id]=1;
+      continue;
+    }
+    if(a){dbg('so: kho có',id,a.h,rh);if(str(a.h)!==rh){var x3=recTuDoc(id,r);if(x3){histDat(id,x3);doiH=true}}B[id]=rh;continue}
+    if(b===rh&&((SO.co&&SO.co[id])||own(SO.cho,id)||SO.xoa[id]))continue;   /* đang có trên máy rồi mất: đang chờ xác nhận xoá / đang gửi dấu xoá — không tải lại */
+    dbg('so: tải về',id,'b='+b,'rh='+rh,'co='+!!(SO.co&&SO.co[id]),'cho='+own(SO.cho,id),'xoa='+!!SO.xoa[id],'a='+!!a,'lh='+lh);
+    var x4=recTuDoc(id,r);if(x4){histDat(id,x4);doiH=true;B[id]=rh}
+  }
+  if(doiH){daGhi=true;try{saveHist()}finally{daGhi=false}
+    if(FAIL[KH]){try{khoDon(true).then(function(){if(FAIL[KH])saveHist()})}catch(e){}}
+    try{khoHen(20000)}catch(e){}}
+  xoaKho.forEach(function(x){try{khoXoaPhieu(x,false)}catch(e){}});
+  if(doiH||xoaKho.length){try{if(curTab==='so'&&$('#modal').hidden)renderSo()}catch(e){}}
+  loc=maLoc();
+  /* phiếu trên máy mới / đã sửa ⇒ gửi */
+  for(id in loc)if(own(loc,id)&&B[id]!==loc[id])gui[id]=1;
+  /* phiếu trong kho chưa từng gửi (máy dùng từ trước khi có đồng bộ) */
+  var khoGui=[];if(KHO.ok===true)for(id in kho)if(own(kho,id)&&!own(loc,id)&&B[id]===undefined&&!SO.bo[id])khoGui.push(kho[id]);
+  /* xoá: đang có rồi mất (sổ + kho), đủ 8 giây, kho đã nạp lại sau lúc thấy mất */
+  var co={};for(id in loc)if(own(loc,id))co[id]=1;for(id in kho)if(own(kho,id))co[id]=1;
+  if(SO.co){for(id in SO.co)if(own(SO.co,id)&&!co[id]&&B[id]&&B[id]!=='x'&&!own(SO.cho,id)){SO.cho[id]=now;dbg('so: thấy mất',id)}}
+  for(id in SO.cho)if(own(SO.cho,id)){
+    if(co[id]){dbg('so: có lại',id);delete SO.cho[id];continue}
+    var khoXong=KHO.ok!==true||SO.khoLuc>SO.cho[id];
+    if(now-SO.cho[id]<T.soCho||!khoXong){if(KHO.ok===true&&SO.khoLuc<=SO.cho[id]&&!SO.khoXin){SO.khoXin=1;khoNapVe(false).then(function(){SO.khoXin=0;SO.khoLuc=Date.now();henSo(200)},function(){SO.khoXin=0;SO.khoLuc=Date.now()})}henSo(2000);continue}
+    gui[id]='x';SO.xoa[id]=1;delete SO.cho[id];dbg('so: gửi dấu xoá',id);
+  }
+  SO.co=co;
+  function xep(it,id){var c=SO.trong[id];if(c===it)return;if(c){var i=SO.hang.indexOf(c);if(i>=0)SO.hang.splice(i,1)}SO.trong[id]=it;SO.hang.push(it)}   /* mỗi phiếu chỉ nằm hàng chờ 1 lần (việc mới thay việc cũ, vd. dấu xoá thay lần gửi) */
+  for(id in gui)if(own(gui,id))xep(id+(gui[id]==='x'?'|x':''),id);
+  khoGui.slice(0,40).forEach(function(x){xep(x.id+'|k|'+x.k,x.id)});
+  luuSo();chaySo();
+}
+function chaySo(){
+  while(SO.dang<T.soLo&&SO.hang.length){
+    var it=SO.hang.shift().split('|'),id=it[0];delete SO.trong[id];
+    if(it[1]==='k'){SO.dang++;(function(id,k){khoDocNhieu([k]).then(function(rs){SO.dang--;var r=rs&&rs[0];if(r&&r.id===id)guiSo(id,r);else SO.bo[id]=1;chaySo()},function(){SO.dang--;SO.bo[id]=1;chaySo()})})(id,it[2]);continue}
+    if(it[1]==='x'){guiSo(id,null);continue}
+    var r=histLay(id);if(r)guiSo(id,r);
+  }
+}
+function guiSo(id,r){
+  if(!S.nghe||!S.net)return;
+  var d,h;
+  if(r){var s=JSON.stringify(r);if(s.length>T.maxS){SO.bo[id]=1;return}h=khoMa(r);d={s:s,h:h,xoa:false,by:MAY}}
+  else{h='x';d={s:'',h:'x',xoa:true,by:MAY}}
+  if(SO.base[id]===h)return;
+  SO.dang++;
+  try{S.net.ghiSo(id,d).then(function(){SO.dang--;SO.base[id]=h;if(!r)delete SO.xoa[id];luuSo();chaySo()},function(e){SO.dang--;xuLyLoi(e,'so')})}catch(e){SO.dang--}
+}
+
+/* ═════════ NÚT 📡 · THANH PHIẾU ĐANG MỞ · BẢNG 📡 ═════════ */
+var NUT=null,CHON=null;
+function dsOnline(){var a=[],id;for(id in S.may)if(own(S.may,id)&&num(S.may[id].t)>=nowSv()-T.online)a.push({id:id,d:S.may[id]});return a}
+function tt(){
+  if(!S.net||!S.uid)return{an:true};
+  if(!CAI.dongbo)return{t:'📡 Tắt',tn:'📡',cls:'',ti:'Đồng bộ trực tiếp đang tắt — chạm để bật'};
+  if(S.loi)return{t:'📡 ⚠',tn:'📡 ⚠',cls:'loi',ti:'Đồng bộ chưa chạy — chạm để xem lý do'};
+  if(!S.nghe)return{t:'📡',tn:'📡',cls:'',ti:'Đồng bộ tạm nghỉ (đóng Cân Gà / tắt màn hình)'};
+  if(!S.daCo)return{t:'📡 …',tn:'📡 …',cls:'',ti:'Đang nối máy chủ'};
+  var n=dsOnline().length,np=dsMo().length;
+  if(S.moCache||navigator.onLine===false)return{t:'📡 Mất mạng',tn:'📡 ✕',cls:'loi',ti:'Mất mạng — máy này vẫn cân bình thường, có mạng lại là tự gửi'};
+  if(S.bay>0&&Date.now()-S.bayLuc>2500)return{t:'📡 Đang gửi…',tn:'📡 …',cls:'',ti:'Đang gửi lên máy chủ'};
+  return{t:'📡 Đồng bộ'+(n?' · '+n+' máy':'')+(np>1?' · '+np+' phiếu':''),tn:'📡 '+(n?n+' máy':'✓'),cls:'co',ti:'Đang đồng bộ trực tiếp'+(n?' với '+n+' máy khác':'')};
+}
+function dungNut(){
+  if(NUT)return NUT;
+  var hd=D.querySelector('header.top'),who=D.getElementById('who');if(!hd)return null;
+  var b=D.createElement('button');b.type='button';b.id='cgtNut';b.className='cgt-nut';b.hidden=true;b.setAttribute('data-cgt2','nut');
+  if(who&&who.parentNode===hd)hd.insertBefore(b,who);else hd.appendChild(b);
+  NUT=b;return b;
+}
+function veNut(){
+  var b=dungNut();if(!b)return;var x=tt(),an=!!x.an;
+  if(b.hidden!==an)b.hidden=an;if(an)return;
+  var c='cgt-nut'+(x.cls?' '+x.cls:'');if(b.className!==c)b.className=c;if(b.title!==x.ti)b.title=x.ti;
+  var key=x.t+'|'+(D.documentElement.clientWidth||0);
+  if(S.daVeNut!==key){S.daVeNut=key;b.textContent=x.t;S.ngan=!!x.tn&&b.scrollWidth>b.clientWidth+1}
+  var h=S.ngan&&x.tn?x.tn:x.t;if(b.textContent!==h)b.textContent=h;
+  veCaiTT();
+}
+function moTa(id,v){var c=laObj(v.c)?v.c:{},n=0,k;if(laObj(v.e))for(k in v.e)if(own(v.e,k)&&laObj(v.e[k])&&v.e[k].x!==true&&v.e[k].kind!=='b'&&num(v.e[k].w)>0)n++;
+  return (str(c.name).trim()||'chưa ghi tên khách')+' · '+n+' mã'}
+function dungChon(){
+  if(CHON)return CHON;var hd=D.querySelector('header.top');if(!hd||!hd.parentNode)return null;
+  var d=D.createElement('div');d.id='cgt2Chon';d.className='cgt2-chon gut';d.hidden=true;
+  hd.parentNode.insertBefore(d,hd.nextSibling);CHON=d;return d;
+}
+function veChon(){
+  var box=dungChon();if(!box)return;
+  var h='',a=S.nghe&&S.daCo?dsMo().filter(function(x){return x.id===S.ptr||num(x.v.t)>nowSv()-864e5}):[];
+  if(S.bao&&S.bao.loai==='moi'&&own(S.mo,S.bao.id))h+='<div class="cgt2-bao"><span><b>'+esc(tenCua(S.bao.by))+'</b> vừa mở phiếu mới: '+esc(moTa(S.bao.id,S.mo[S.bao.id]))+'</span><button type="button" class="btn sm pri" data-cgt2="sang" data-id="'+esc(S.bao.id)+'">Chuyển sang</button></div>';
+  var v=viewPtr();
+  if(S.nghe&&S.daCo&&S.ptr&&v&&v.mo===false&&state&&state.id===S.ptr)h+='<div class="cgt2-bao loi"><span>⚠ Phiếu này đã được <b>'+esc(tenCua(str(v.by)))+'</b> đóng — máy này vẫn cân tiếp được, nhớ <b>Lưu vào Sổ</b> lại.</span></div>';
+  if(a.length>1||(a.length&&S.ptr&&!own(S.mo,S.ptr))){
+    a.sort(function(x,y){return num(y.v.t)-num(x.v.t)||(x.id<y.id?-1:1)});
+    h+='<div class="cgt2-ds"><span>Phiếu đang mở:</span>'+a.map(function(x){return'<button type="button" class="cgt2-chip'+(x.id===S.ptr?' on':'')+'" data-cgt2="chon" data-id="'+esc(x.id)+'">'+esc(moTa(x.id,x.v))+' · '+esc(tenCua(str(x.v.by)))+'</button>'}).join('')+'</div>';
+  }
+  if(box.getAttribute('data-h')!==h){box.setAttribute('data-h',h);box.innerHTML=h}
+  var an=!h;if(box.hidden!==an)box.hidden=an;
+}
+function ttChu(){
+  if(!S.net)return{s:'Đang nạp phần kết nối… (app vẫn cân bình thường)',cls:''};
+  if(!S.uid)return{s:'Cần đăng nhập tài khoản để đồng bộ nhiều máy.',cls:'loi'};
+  if(!CAI.dongbo)return{s:'Đang TẮT đồng bộ trên máy này: máy này cân riêng, không gửi / không nhận.',cls:'loi'};
+  if(S.loi==='quyen')return{s:'⚠ Máy chủ chưa mở đồng bộ trực tiếp — chủ phần mềm cần cập nhật Firestore Rules (bản Z17). App vẫn cân bình thường.',cls:'loi'};
+  if(S.loi)return{s:'⚠ Chưa nối được máy chủ ('+S.loiChu+') — tự thử lại sau 1 phút. App vẫn cân bình thường.',cls:'loi'};
+  if(!S.nghe)return{s:'Tạm nghỉ (đang đóng Cân Gà hoặc tắt màn hình) — mở lại là tự nối, tự gửi bù.',cls:''};
+  if(!S.daCo)return{s:'Đang nối máy chủ…',cls:''};
+  if(S.moCache||navigator.onLine===false)return{s:'Mất mạng — máy này vẫn cân bình thường; có mạng lại là tự gửi, tự lấy về.',cls:'loi'};
+  var n=dsOnline().length;
+  return{s:'✓ Đang đồng bộ trực tiếp'+(n?' với '+n+' máy khác':' (chưa thấy máy khác mở)')+'. Máy nào sửa, mọi máy đổi theo.',cls:'ok'};
+}
+function veDsBang(box){
+  var h='',a=dsMo().filter(function(x){return x.id===S.ptr||num(x.v.t)>nowSv()-864e5}),may=dsOnline();
+  a.sort(function(x,y){return num(y.v.t)-num(x.v.t)||(x.id<y.id?-1:1)});
+  if(a.length)h+='<div class="hint"><b>Phiếu đang mở</b> (chạm để xem / cân phiếu đó):</div>'+a.map(function(x){return'<div class="cgt2-dv'+(x.id===S.ptr?' on':'')+'"><div><b>'+esc(moTa(x.id,x.v))+'</b><small>sửa lần cuối: '+esc(tenCua(str(x.v.by)))+'</small></div>'+(x.id===S.ptr?'<small>đang xem</small>':'<button type="button" class="btn sm" data-cgt2="chon" data-id="'+esc(x.id)+'">Xem</button>')+'</div>'}).join('');
+  h+='<div class="hint" style="margin-top:6px"><b>Máy đang mở</b> (cùng tài khoản):</div><div class="cgt2-dv on"><div><b>'+esc(tenMay())+' (máy này)</b></div></div>';
+  if(may.length)h+=may.map(function(x){return'<div class="cgt2-dv"><div><b>'+esc(x.d.ten||'Máy khác')+'</b><small>'+(x.d.dang?'đang cân':'đang mở')+'</small></div></div>'}).join('');
+  else h+='<div class="hint">Chưa thấy máy khác mở. Máy khác đăng nhập cùng tài khoản, mở Cân Gà là hiện ở đây.</div>';
+  if(box.getAttribute('data-h')!==h){box.setAttribute('data-h',h);box.innerHTML=h}
+}
+var HD='<p><b>Để làm gì:</b> công nhân cân ở trại, chủ ngồi nhà vẫn thấy từng mã cân, số đang bấm, số cân Bluetooth đang nhảy, tiền hàng — và <b>chủ sửa được từ xa</b>: đặt giá, cách trừ bì, tên khách, phí, cọc, khách trả, sửa / xoá mã cân sai, đổi loại gà đang cân. Công nhân không cần biết cài đặt, chỉ việc bấm số.</p>'+
+ '<p><b>Cách bật:</b> đăng nhập <b>cùng 1 tài khoản</b> trên các máy (có mạng). Vậy là xong — mọi máy dùng chung 1 phiếu đang cân, máy nào bấm gì máy kia đổi theo ngay (khoảng 1 giây).</p>'+
+ '<p><b>Máy xem:</b> mở sẵn màn hình Cân Gà là thấy trực tiếp. Tắt màn hình / thoát Cân Gà thì máy đó tạm nghỉ; mở lại là tự lấy đủ, không làm đổi số đang bấm ở máy cân.</p>'+
+ '<p><b>Mất mạng:</b> máy vẫn cân bình thường; có mạng lại là tự gửi, tự lấy về. 2 máy sửa 2 chỗ khác nhau cùng lúc không đè nhau; mã cân không bao giờ mất.</p>'+
+ '<p><b>Phiếu mới / Xoá hết</b> ở máy nào thì các máy khác theo sang. Máy đang bấm cân dở thì không bị kéo đi giữa chừng — hiện dòng <b>Chuyển sang</b> để tự bấm.</p>'+
+ '<p><b>2 nhóm cân 2 nơi cùng lúc:</b> mỗi phiếu riêng, không đè nhau — chọn phiếu muốn xem ở thanh <b>Phiếu đang mở</b> dưới tiêu đề.</p>'+
+ '<p>Nút <b>📡</b> trên đầu cho biết đang đồng bộ / mất mạng; chạm vào để xem máy nào đang mở, đặt tên máy (vd "Máy công nhân"), hoặc tắt đồng bộ ở máy này.</p>'+
+ '<p>Phiếu đã lưu vào Sổ, đã đóng hoặc còn trống quá 3 ngày được tự dọn khỏi máy chủ cho nhẹ — Sổ và phiếu trên máy không mất.</p>';
+function moBang(){
+  var t=ttChu();
+  openModal('<h3>📡 Đồng bộ trực tiếp nhiều máy</h3><div class="cgt2-tt '+t.cls+'" id="cgt2TT">'+esc(t.s)+'</div>'+
+    (S.loi?'<div class="btns"><button type="button" class="btn" data-cgt2="thulai">🔄 Thử lại ngay</button></div>':'')+
+    '<label class="chk"><input type="checkbox" id="cgt2On"'+(CAI.dongbo?' checked':'')+'> Đồng bộ trực tiếp với các máy cùng tài khoản</label>'+
+    '<div class="f"><label for="cgt2Ten">Tên máy này (hiện ở máy khác)</label><input id="cgt2Ten" maxlength="30" autocomplete="off" placeholder="'+esc(tenMacDinh())+'" value="'+esc(CAI.ten||'')+'"></div>'+
+    (S.ghim?'<div class="btns"><button type="button" class="btn sm" data-cgt2="bogim">↺ Tự theo phiếu đang cân mới nhất</button></div>':'')+
+    '<div id="cgt2Ds" style="display:flex;flex-direction:column;gap:6px"></div>'+
+    '<details style="margin-top:8px"><summary>Cách dùng</summary>'+HD+'</details>'+
+    '<div class="btns"><button type="button" class="btn pri" data-m="close">Đóng</button></div>','cgt2');
+  veBangDong();
+}
+function veBangDong(){
+  if(modalKind!=='cgt2')return;
+  var t=ttChu(),el=D.getElementById('cgt2TT');if(el){if(el.textContent!==t.s)el.textContent=t.s;var c='cgt2-tt '+t.cls;if(el.className!==c)el.className=c}
+  var box=D.getElementById('cgt2Ds');if(box)veDsBang(box);
+}
+function veCaiTT(){var el=D.getElementById('cgt2CaiTT');if(!el)return;var t=ttChu();if(el.textContent!==t.s)el.textContent=t.s}
+function ganCai(){
+  var tab=D.getElementById('tab-cai');if(!tab||!tab.firstElementChild)return;
+  if(!tab.querySelector('[data-cgt2-the]')){
+    var c=D.createElement('div');c.className='card';c.setAttribute('data-cgt2-the','1');
+    c.innerHTML='<h2>📡 Đồng bộ trực tiếp nhiều máy</h2><div class="hint">Đăng nhập cùng tài khoản trên các máy: mọi máy dùng chung phiếu đang cân, máy nào sửa máy kia đổi theo ngay — chủ ngồi nhà đặt giá, trừ bì, sửa mã cho công nhân.</div>'+
+      '<div class="hint" id="cgt2CaiTT"></div><div class="btns"><button type="button" class="btn" data-cgt2="bang">📡 Mở bảng đồng bộ</button></div>';
+    var hs=tab.querySelectorAll('.card > h2'),sau=null,i;
+    for(i=0;i<hs.length;i++)if(/^Cách cân$/.test(String(hs[i].textContent||'').trim())){sau=hs[i].parentNode;break}
+    if(sau&&sau.parentNode===tab)tab.insertBefore(c,sau.nextSibling);else tab.appendChild(c);
+    veCaiTT();
+  }
+  var hd=null,h2=tab.querySelectorAll('.card > h2'),j;
+  for(j=0;j<h2.length;j++)if(/Hướng dẫn sử dụng/.test(h2[j].textContent||'')){hd=h2[j].parentNode;break}
+  if(hd&&!hd.querySelector('[data-cgt2-hd]')){
+    var dt=D.createElement('details');dt.setAttribute('data-cgt2-hd','1');
+    dt.innerHTML='<summary>📡 Đồng bộ trực tiếp nhiều máy — chủ ngồi nhà xem và chỉnh cho công nhân</summary>'+HD;
+    var dau=hd.querySelector('details');if(dau&&dau.parentNode===hd)hd.insertBefore(dt,dau.nextSibling);else hd.appendChild(dt);
+  }
+}
+
+/* ═════════ BỌC 5 HÀM CỦA CÂN GÀ (gọi lại hàm gốc y nguyên) ═════════ */
+var G0={saveState:W.saveState,saveCfg:W.saveCfg,saveHist:W.saveHist,renderScale:W.renderScale,undoLast:W.undoLast};
+if(typeof G0.saveState==='function')W.saveState=function(){var r=G0.saveState.apply(this,arguments);if(!daGhi&&S.nghe){try{quet()}catch(e){}}return r};   /* gửi ngay: "Lưu vào Sổ rồi xoá" kịp gửi dấu đã lưu của phiếu cũ trước khi đổi phiếu */
+if(typeof G0.saveCfg==='function')W.saveCfg=function(){var r=G0.saveCfg.apply(this,arguments);if(!daGhi&&S.nghe&&S.app==='cgp'){if(S.caiHen)clearTimeout(S.caiHen);S.caiHen=setTimeout(function(){S.caiHen=0;try{quetCai()}catch(e){}},150)}return r};
+if(typeof G0.saveHist==='function')W.saveHist=function(){var r=G0.saveHist.apply(this,arguments);SO.hc=null;if(!daGhi&&S.nghe&&S.app==='cgp')henSo(300);return r};
+if(typeof G0.renderScale==='function')W.renderScale=function(){var r=G0.renderScale.apply(this,arguments);try{veCanXa()}catch(e){}if(S.nghe)henQuet(0);return r};
+/* xoá mã vừa cân: hỏi mã nào thì xoá ĐÚNG mã đó (mã của máy khác tới trong lúc đang hỏi không bị xoá nhầm) */
+if(typeof G0.undoLast==='function')W.undoLast=function(){
+  if(state.sample||!state.entries.length){toast('Chưa có mã cân nào');return}
+  var e=state.entries[state.entries.length-1],id=e.id;
+  confirmBox('Xoá mã vừa cân: '+fmtKg(e.w)+' kg?','Xoá',function(){var n=state.entries.length;state.entries=state.entries.filter(function(x){return x.id!==id});if(state.entries.length!==n){touch();renderCan()}else toast('Mã đó đã được máy khác xoá rồi')});
+};
+
+/* ═════════ SỰ KIỆN ═════════ */
+D.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('[data-cgt2]'):null;if(!b)return;
+  var a=b.getAttribute('data-cgt2'),id=b.getAttribute('data-id');
+  try{
+    if(a==='nut'||a==='bang')moBang();
+    else if(a==='chon'||a==='sang'){if(own(S.mo,id)){if(modalKind==='cgt2')closeModal();if(id!==S.ptr)chuyen(id,a==='chon'?'chon':'sang');else{S.bao=null;veChon()}}}
+    else if(a==='bogim'){S.ghim=false;luuP();closeModal();toast('Máy này tự theo phiếu đang cân mới nhất');theo()}
+    else if(a==='thulai'){S.loi='';S.loiChu='';S.loiLuc=0;capNhatNghe();closeModal();moBang()}
+  }catch(x){}
+});
+D.addEventListener('change',function(e){
+  var t=e.target;if(!t||!t.id)return;
+  try{
+    if(t.id==='cgt2Ten'){CAI.ten=String(t.value||'').replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,30);t.value=CAI.ten;luuCai();ping();toast('Đã lưu tên máy: '+tenMay())}
+    else if(t.id==='cgt2On'){CAI.dongbo=!!t.checked;luuCai();if(CAI.dongbo){S.loi=''}capNhatNghe();veBangDong();veNut();toast(CAI.dongbo?'Đã bật đồng bộ trực tiếp':'Đã tắt đồng bộ — máy này cân riêng')}
+  }catch(x){}
+});
+D.addEventListener('focusout',function(e){
+  setTimeout(function(){try{
+    if(S.veTienSau&&curTab==='tien'&&!trong('#tab-tien')){S.veTienSau=false;if($('#modal').hidden)renderTien()}
+    if(S.veCaiSau&&!trong('#tab-'+curTab)&&$('#modal').hidden)veLaiCai();
+  }catch(x){}},60);
+},true);
+D.addEventListener('visibilitychange',function(){try{capNhatNghe();veNut()}catch(e){}});
+W.addEventListener('online',function(){try{veNut()}catch(e){}});
+W.addEventListener('offline',function(){try{veNut()}catch(e){}});
+try{var tabCai=D.getElementById('tab-cai');if(tabCai&&W.MutationObserver)new MutationObserver(function(){try{ganCai()}catch(e){}}).observe(tabCai,{childList:true})}catch(e){}
+
+/* ═════════ NHỊP CHẠY ═════════ */
+setInterval(function(){try{if(S.nghe&&!D.hidden)quet()}catch(e){}},500);
+setInterval(function(){
+  try{
+    if(!S.net){var n=NETc();if(n){S.net=n;S.app=String(n.app||'');n.onUser(function(u){khiTK(u)})}}
+    if(S.loi&&Date.now()-S.loiLuc>(S.loi==='quyen'?T.quyen:T.loi)){S.loi='';S.loiChu=''}
+    capNhatNghe();
+    if(S.nghe){
+      var key=tenMay()+'|'+(S.ptr||'')+'|'+(Date.now()-S.canLuc<2*T.ban);
+      if(Date.now()-S.pingLuc>T.ping||(key!==S.pingKey&&Date.now()-S.pingLuc>5000))ping();
+      if(S.daCo&&!S.ras)theo();
+      if(S.app==='cgp'&&SO.daCo&&(SO.hang.length||Object.keys(SO.cho).length))henSo(0);
+      if(S.base&&S.base.bt&&S.base.bt.on===true&&curTab==='can'&&!btXa()&&S.btHien!==false){S.btHien=false;renderScale()}else if(btXa())S.btHien=true;
+    }
+    veNut();veChon();veBangDong();
+  }catch(e){}
+},1000);
+setInterval(function(){try{if(S.nghe&&S.app==='cgp'&&SO.daCo)henSo(0)}catch(e){}},6000);
+function khiTK(uid){
+  uid=typeof uid==='string'?uid:'';
+  if(uid===S.uid)return;
+  tatNghe();
+  S.uid=uid;S.ptr='';S.base=null;S.srv=null;S.ghim=false;S.may={};S.mo={};S.moP={};S.loi='';S.loiChu='';S.bao=null;S.svCo=false;S.caiBase=null;S.caiCo=false;
+  SO.base=null;SO.t=0;SO.sv={};SO.co=null;SO.cho={};SO.xoa={};SO.hang=[];SO.trong={};SO.bo={};SO.hc=null;
+  capNhatNghe();veNut();veChon();
+}
+CG2.S=S;CG2.SO=SO;CG2.CAI=CAI;CG2.MAY=MAY;CG2.T=T;CG2.stTuDoc=stTuDoc;CG2.docMoi=docMoi;CG2.vaPatch=vaPatch;CG2.apVa=apVa;CG2.onDinh=onDinh;CG2.quet=quet;CG2.moBang=moBang;CG2.chuyen=chuyen;CG2.xuLySo=xuLySo;
+dungNut();dungChon();ganCai();
+}catch(e){try{console.warn('[CGT2] khối đồng bộ lỗi — Cân Gà vẫn chạy như cũ',e)}catch(_){}}
+})();
+</script>
+<!-- ═══════════════ HẾT [CGT2] phần màn hình ═══════════════ -->
 <script type="module">
 /* ══════════════════════════════════════════════════════════════════════════════════════════
    CÂN GÀ PRO BÁN RIÊNG — CỔNG TÀI KHOẢN (bản 2026-11-14-CGP1)
@@ -2865,7 +3657,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimesta
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 window.__cgpChay = true;
-const APP = "canga", TEN = "Cân Gà Pro", APP_VER = "2026-12-10-CGP12";
+const APP = "canga", TEN = "Cân Gà Pro", APP_VER = "2026-12-11-CGP14";
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -3686,7 +4478,7 @@ setInterval(() => { if(!document.hidden && G.u){ danhGia(); if(Date.now() - (G.l
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "canga", APP_VERSION = "2026-12-10-CGP12";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
+const APP_ID = "canga", APP_VERSION = "2026-12-11-CGP14";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -3896,7 +4688,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"canga", fbTen:"[DEFAULT]", buildMac:"2026-12-10-CGP12", ver:"GTT3" };
+const GT = { app:"canga", fbTen:"[DEFAULT]", buildMac:"2026-12-11-CGP14", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
@@ -5699,5 +6491,123 @@ try{
 })();
 </script>
 <!-- ═══════════════ HẾT: [MT1] 🧮 MÁY TÍNH GẮN VÀO Ô SỐ — Cân Gà Pro ═══════════════ -->
+<!-- ═══════════════ [CGT2] 📡 ĐỒNG BỘ TRỰC TIẾP 100% NHIỀU MÁY — CỔNG NỐI MÁY CHỦ · app=cgp ═══════════════
+     Khối thêm riêng (2026-12-11) — không sửa dòng code nào của app; hỏng gì trong khối này app vẫn cân y nguyên.
+     • Dùng lại ĐÚNG app Firebase + phiên đăng nhập sẵn có của app (chờ app tự tạo, không khởi tạo lần 2) — y cách khối [GTT].
+     • Cho phần màn hình [CGT2] (nằm cạnh phần Cân Gà — cùng trang này) mượn qua window.__CGT2_NET__:
+       onUser · ngheMo / ngheDoc / ghiPhieu (phiếu đang cân, gộp từng ô) · ngheMay / ghiMay (máy đang mở) · ngheCai / ghiCai ·
+       ngheSo / ghiSo (cài đặt + Sổ — chỉ Cân Gà Pro dùng). Dữ liệu đưa vào được dựng lại ở trang này (đúng kiểu Firestore nhận).
+     • Máy chủ: canga_truc/{uid}/phieu · /may · /cai · /so (Firestore Rules VÁ Z16 + Z17). Không chạy ở trang khách (?view= · ?ct= · ?vt=).
+     Ranh giới khối: từ dòng này tới "HẾT [CGT2] cổng nối máy chủ". ═══════════════ -->
+<script type="module" id="cgt2-net">
+import { getApps } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, setDoc, deleteDoc, getDocs, collection, query, where, limit, onSnapshot, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+(function(){
+"use strict";
+if (window.__CGT2_NET__) return;
+const PROJ = "so-no-cc57a";
+const NET = window.__CGT2_NET__ = { ver: "CGT2", app: "cgp", ban: "2026-12-11-CGP14", uid: "", email: "", loi: "", san: false };
+try { const q = new URLSearchParams(location.search); if (q.get("view") || q.get("ct") || q.get("vt")) { NET.loi = "trang khách"; return; } } catch (e) {}
+const ngheTK = [];
+function baoTK(){ ngheTK.slice().forEach(f => { try { f(NET.uid); } catch (e) {} }); }
+NET.onUser = f => {
+  if (typeof f !== "function") return () => {};
+  ngheTK.push(f); try { f(NET.uid); } catch (e) {}
+  return () => { const i = ngheTK.indexOf(f); if (i >= 0) ngheTK.splice(i, 1); };
+};
+/* dữ liệu máy chủ ⇒ đối tượng thường (giờ = mili-giây) để phần màn hình (có thể nằm trong khung khác) đọc thẳng */
+function thuong(v){
+  if (v === null || typeof v !== "object") return v;
+  if (typeof v.toMillis === "function") { try { return v.toMillis(); } catch (e) { return 0; } }
+  if (Array.isArray(v)) return v.map(thuong);
+  const o = {}; for (const k of Object.keys(v)) o[k] = thuong(v[k]); return o;
+}
+/* dữ liệu từ khung Cân Gà ⇒ dựng lại ở trang này (Firestore chỉ nhận đối tượng thường của chính trang gọi) */
+const dung = d => JSON.parse(JSON.stringify(d == null ? {} : d));
+function appChinh(){ try { return getApps().find(a => a && a.name === "[DEFAULT]" && a.options && a.options.projectId === PROJ) || null; } catch (e) { return null; } }
+const cho = t => new Promise(r => setTimeout(r, t));
+const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
+(async function khoiDong(){
+  let fa = null;
+  for (let i = 0; i < 450 && !fa; i++) { fa = appChinh(); if (!fa) await cho(400); }
+  if (!fa) { NET.loi = "không thấy app Firebase"; return; }
+  let auth, db;
+  try { auth = getAuth(fa); db = getFirestore(fa); } catch (e) { NET.loi = "lỗi Firebase"; return; }
+  const goc = () => { if (!NET.uid) throw new Error("chua-dang-nhap"); return NET.uid; };
+  const them = o => { o.v = o.v || 2; o.t = serverTimestamp(); o.app = NET.app; o.ban = NET.ban; return o; };
+  const sai = m => Promise.reject(new Error(m));
+  function nghe(ref, laDoc, cb, cbLoi){
+    const uid = NET.uid;
+    if (!uid) return () => {};
+    try {
+      return onSnapshot(ref, { includeMetadataChanges: true }, snap => {
+        if (NET.uid !== uid) return;
+        try {
+          if (laDoc) { let d = null; if (snap.exists()) { try { d = thuong(snap.data({ serverTimestamps: "estimate" })); } catch (e) { d = null; } }
+            cb(d, { cache: !!snap.metadata.fromCache, pending: !!snap.metadata.hasPendingWrites }); }
+          else { const ds = []; snap.forEach(x => { let d = {}; try { d = thuong(x.data({ serverTimestamps: "estimate" })) || {}; } catch (e) {} ds.push({ id: x.id, d, p: !!x.metadata.hasPendingWrites }); });
+            cb(ds, { cache: !!snap.metadata.fromCache, pending: !!snap.metadata.hasPendingWrites }); }
+        } catch (e) { try { console.warn("[CGT2] nghe", e); } catch (x) {} }
+      }, e => { try { cbLoi && cbLoi(e); } catch (x) {} });
+    } catch (e) { setTimeout(() => { try { cbLoi && cbLoi(e); } catch (x) {} }, 0); return () => {}; }
+  }
+  /* phiếu đang cân — gộp từng ô (merge) · tạo / mở lại phiếu = ghi trọn (không merge) */
+  NET.ghiPhieu = (rid, d, merge) => {
+    try { goc(); } catch (e) { return sai("chua-dang-nhap"); }
+    if (typeof rid !== "string" || !ID_OK.test(rid)) return sai("ma-phieu-sai");
+    return setDoc(doc(db, "canga_truc", NET.uid, "phieu", rid), them(dung(d)), merge ? { merge: true } : {});
+  };
+  NET.ngheMo = (cb, cbLoi) => NET.uid ? nghe(query(collection(db, "canga_truc", NET.uid, "phieu"), where("mo", "==", true)), false, cb, cbLoi) : () => {};
+  NET.ngheDoc = (rid, cb, cbLoi) => (NET.uid && ID_OK.test(String(rid))) ? nghe(doc(db, "canga_truc", NET.uid, "phieu", rid), true, cb, cbLoi) : () => {};
+  /* máy đang mở (dấu 4 phút / lần) — doc riêng từng máy (Rules VÁ Z16) */
+  NET.ghiMay = (may, d) => {
+    try { goc(); } catch (e) { return sai("chua-dang-nhap"); }
+    if (typeof may !== "string" || !MAY_OK.test(may)) return sai("ma-may-sai");
+    const o = dung(d); o.v = 1; o.t = serverTimestamp(); o.app = NET.app === "cgp" ? "cgp" : NET.app; o.ban = NET.ban;
+    return setDoc(doc(db, "canga_truc", NET.uid, "may", may), o, { merge: true });
+  };
+  NET.ngheMay = (cb, cbLoi) => NET.uid ? nghe(query(collection(db, "canga_truc", NET.uid, "may"), where("t", ">", Timestamp.fromMillis(Date.now() - 3 * 864e5))), false, cb, cbLoi) : () => {};
+  /* cài đặt + Sổ (Cân Gà Pro) */
+  NET.ghiCai = (ten, d) => {
+    try { goc(); } catch (e) { return sai("chua-dang-nhap"); }
+    if (!/^[a-z]{1,10}$/.test(String(ten))) return sai("ten-sai");
+    return setDoc(doc(db, "canga_truc", NET.uid, "cai", ten), them(dung(d)), { merge: true });
+  };
+  NET.ngheCai = (ten, cb, cbLoi) => (NET.uid && /^[a-z]{1,10}$/.test(String(ten))) ? nghe(doc(db, "canga_truc", NET.uid, "cai", ten), true, cb, cbLoi) : () => {};
+  NET.ghiSo = (id, d) => {
+    try { goc(); } catch (e) { return sai("chua-dang-nhap"); }
+    if (typeof id !== "string" || !ID_OK.test(id)) return sai("ma-phieu-sai");
+    return setDoc(doc(db, "canga_truc", NET.uid, "so", id), them(dung(d)));
+  };
+  NET.ngheSo = (tu, cb, cbLoi) => {
+    if (!NET.uid) return () => {};
+    const col = collection(db, "canga_truc", NET.uid, "so");
+    return nghe(tu > 0 ? query(col, where("t", ">", Timestamp.fromMillis(tu))) : col, false, cb, cbLoi);
+  };
+  /* dọn phiếu cũ: quá `tuoi` mili-giây không ai sửa VÀ (đã đóng · đã lưu vào Sổ · không còn mã cân) ⇒ xoá doc (≤ 40 doc / lần). Phiếu còn mã chưa lưu thì giữ. */
+  NET.donPhieuCu = async (tuoi, giu) => {
+    if (!NET.uid) return 0;
+    const uid = NET.uid, snap = await getDocs(query(collection(db, "canga_truc", uid, "phieu"), where("t", "<", Timestamp.fromMillis(Date.now() - tuoi)), limit(40)));
+    let n = 0;
+    for (const x of snap.docs) {
+      if (NET.uid !== uid || x.id === giu) continue;
+      let d = {}; try { d = x.data() || {}; } catch (e) { continue; }
+      const e = d.e && typeof d.e === "object" ? d.e : {}, con = Object.keys(e).some(k => e[k] && e[k].x !== true && +e[k].w > 0);
+      if (d.mo === false || d.d === false || !con) { try { await deleteDoc(x.ref); n++; } catch (er) {} }
+    }
+    return n;
+  };
+  onAuthStateChanged(auth, u => {
+    const moi = (u && !u.isAnonymous && u.email) ? u.uid : "";
+    NET.email = moi ? String(u.email || "") : "";
+    if (moi === NET.uid) return;
+    NET.uid = moi; baoTK();
+  });
+  NET.san = true;
+})();
+})();
+</script>
+<!-- ═══════════════ HẾT [CGT2] cổng nối máy chủ ═══════════════ -->
 </body>
 </html>
