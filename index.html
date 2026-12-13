@@ -771,7 +771,7 @@ function qrInfo(st,c,cf){if(!bankOK(cf))return null;var amt=qrAmt(c);if(amt<=0)r
 /* ===CORE-END=== */
 
 /* ---------- môi trường ---------- */
-var CG_VER='2026-12-11-CG12';
+var CG_VER='2026-12-13-CG13';
 /* nhận biết đang nằm trong app quy trình bằng chính thẻ khung chứa — không phụ thuộc trang chính đã chạy xong script hay chưa */
 var EMBED=false;try{EMBED=window.parent!==window&&!!window.frameElement&&window.frameElement.id==='canGaFrame'}catch(e){EMBED=false}
 var SA=!!window.CANGA_STANDALONE||EMBED, mem={}, RAW={}, FAIL={};
@@ -3201,9 +3201,22 @@ function noiMoi(cu,st){
 function ban(){var n=Date.now(),a=D.activeElement;return n-S.canLuc<T.ban||n-S.goLuc<T.banGo||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^cgt2/.test(a.id||''))}
 function dsMo(){var a=[],id;for(id in S.mo)if(own(S.mo,id))a.push({id:id,v:S.mo[id]});return a}
 function moiNhat(a){return a.slice().sort(function(x,y){return num(y.v.t)-num(x.v.t)||(x.id<y.id?-1:1)})[0]||null}
+/* [CGT2a 13/12] máy KHÁC vừa BẮT ĐẦU CÂN (cộng mã / bấm số trên mặt cân) ở phiếu khác trong 2 phút qua ⇒ trả về phiếu đó để máy này theo
+   sang NGAY (kể cả đang ghim xem phiếu cũ). Lần nạp đầu chỉ ghi nhớ, không kéo. Sửa giá / tên khách / xoá mã không tính là bắt đầu cân. */
+function dangCan(a){
+  var cu=S.hot,moi={},best=null,i,x,k,n,w,c;
+  for(i=0;i<a.length;i++){x=a[i];n=0;
+    if(laObj(x.v.e))for(k in x.v.e)if(own(x.v.e,k)&&laObj(x.v.e[k])&&x.v.e[k].x!==true)n++;
+    w=laObj(x.v.k)?str(x.v.k.w):'';moi[x.id]={n:n,w:w};
+    if(!cu||x.id===S.ptr||str(x.v.by)===MAY||nowSv()-num(x.v.t)>T.auto)continue;
+    c=own(cu,x.id)?cu[x.id]:{n:0,w:''};
+    if((n>c.n||(w!==''&&w!==c.w))&&(!best||num(x.v.t)>num(best.v.t)))best=x;
+  }
+  S.hot=moi;return best;
+}
 function theo(){
   if(!S.daCo||S.ras||!state)return;
-  var a=dsMo();
+  var a=dsMo(),hc=dangCan(a);
   if(!S.ptr){
     if(laMaMoi(state)||billBlank()){var m=moiNhat(a);if(m)chuyen(m.id,'dau')}
     else doiPhieu();
@@ -3212,13 +3225,14 @@ function theo(){
   var v=viewPtr();if(v===undefined)return;
   var nx=a.filter(function(x){return x.id!==S.ptr&&str(x.v.tu)===S.ptr}).sort(function(x,y){return num(y.v.ca)-num(x.v.ca)||num(y.v.t)-num(x.v.t)||(x.id<y.id?-1:1)})[0];
   if(nx){if(ban())S.bao={loai:'moi',id:nx.id,by:str(nx.v.by)};else chuyen(nx.id,'moi');return}
-  if(S.bao&&S.bao.loai==='moi'&&!own(S.mo,S.bao.id))S.bao=null;
+  if(S.bao&&(S.bao.loai==='moi'||S.bao.loai==='can')&&(!own(S.mo,S.bao.id)||S.bao.id===S.ptr))S.bao=null;
   if(v===null||v.mo===false){
     if(!S.dongLuc||S.dongId!==S.ptr){S.dongLuc=Date.now();S.dongId=S.ptr}
     if(!ban()&&Date.now()-S.dongLuc>4000){var by=v?str(v.by):'',cung=a.filter(function(x){return str(x.v.by)===by}),m2=moiNhat(cung.length?cung:a);if(m2&&m2.id!==S.ptr){chuyen(m2.id,'dong');return}}
     if(v===null&&state.id===S.ptr&&!laMaMoi(state)&&!billBlank()){var dn=docMoi(state,'');ghiPhieu(S.ptr,dn,false);S.base=clone(dn);S.base.__rid=S.ptr}
     return;
   }
+  if(hc&&hc.id!==S.ptr&&num(hc.v.t)>num(v.t)){if(ban()||Date.now()-S.canLuc<T.auto)S.bao={loai:'can',id:hc.id,by:str(hc.v.by)};else{S.ghim=false;chuyen(hc.id,'nong')}return}
   if(!S.ghim&&!ban()){var h=moiNhat(a);if(h&&h.id!==S.ptr&&num(h.v.t)-num(v.t)>T.auto&&nowSv()-num(v.t)>T.auto)chuyen(h.id,'nong')}
 }
 function chuyen(rid,why){
@@ -3484,7 +3498,7 @@ function dungChon(){
 function veChon(){
   var box=dungChon();if(!box)return;
   var h='',a=S.nghe&&S.daCo?dsMo().filter(function(x){return x.id===S.ptr||num(x.v.t)>nowSv()-864e5}):[];
-  if(S.bao&&S.bao.loai==='moi'&&own(S.mo,S.bao.id))h+='<div class="cgt2-bao"><span><b>'+esc(tenCua(S.bao.by))+'</b> vừa mở phiếu mới: '+esc(moTa(S.bao.id,S.mo[S.bao.id]))+'</span><button type="button" class="btn sm pri" data-cgt2="sang" data-id="'+esc(S.bao.id)+'">Chuyển sang</button></div>';
+  if(S.bao&&(S.bao.loai==='moi'||S.bao.loai==='can')&&own(S.mo,S.bao.id))h+='<div class="cgt2-bao"><span><b>'+esc(tenCua(S.bao.by))+'</b>'+(S.bao.loai==='can'?' đang cân phiếu: ':' vừa mở phiếu mới: ')+esc(moTa(S.bao.id,S.mo[S.bao.id]))+'</span><button type="button" class="btn sm pri" data-cgt2="sang" data-id="'+esc(S.bao.id)+'">Chuyển sang</button></div>';
   var v=viewPtr();
   if(S.nghe&&S.daCo&&S.ptr&&v&&v.mo===false&&state&&state.id===S.ptr)h+='<div class="cgt2-bao loi"><span>⚠ Phiếu này đã được <b>'+esc(tenCua(str(v.by)))+'</b> đóng — máy này vẫn cân tiếp được, nhớ <b>Lưu vào Sổ</b> lại.</span></div>';
   if(a.length>1||(a.length&&S.ptr&&!own(S.mo,S.ptr))){
@@ -3520,7 +3534,8 @@ var HD='<p><b>Để làm gì:</b> công nhân cân ở trại, chủ ngồi nhà
  '<p><b>Máy xem:</b> mở sẵn màn hình Cân Gà là thấy trực tiếp. Tắt màn hình / thoát Cân Gà thì máy đó tạm nghỉ; mở lại là tự lấy đủ, không làm đổi số đang bấm ở máy cân.</p>'+
  '<p><b>Mất mạng:</b> máy vẫn cân bình thường; có mạng lại là tự gửi, tự lấy về. 2 máy sửa 2 chỗ khác nhau cùng lúc không đè nhau; mã cân không bao giờ mất.</p>'+
  '<p><b>Phiếu mới / Xoá hết</b> ở máy nào thì các máy khác theo sang. Máy đang bấm cân dở thì không bị kéo đi giữa chừng — hiện dòng <b>Chuyển sang</b> để tự bấm.</p>'+
- '<p><b>2 nhóm cân 2 nơi cùng lúc:</b> mỗi phiếu riêng, không đè nhau — chọn phiếu muốn xem ở thanh <b>Phiếu đang mở</b> dưới tiêu đề.</p>'+
+ '<p><b>Bắt đầu cân là đồng bộ ngay:</b> máy nào cộng mã hoặc bấm số ở phiếu khác thì các máy khác chuyển ngay sang phiếu đó — kể cả máy đang chọn xem phiếu cũ ở thanh <b>Phiếu đang mở</b>. Máy vừa tự cân trong 2 phút hoặc đang bấm dở thì không bị kéo, chỉ hiện dòng <b>Chuyển sang</b>.</p>'+
+ '<p><b>2 nhóm cân 2 nơi cùng lúc:</b> mỗi phiếu riêng, không đè nhau — chọn phiếu muốn xem ở thanh <b>Phiếu đang mở</b> dưới tiêu đề; máy đang rảnh tự theo nhóm vừa cân.</p>'+
  '<p>Nút <b>📡</b> trên đầu cho biết đang đồng bộ / mất mạng; chạm vào để xem máy nào đang mở, đặt tên máy (vd "Máy công nhân"), hoặc tắt đồng bộ ở máy này.</p>'+
  '<p>Phiếu đã lưu vào Sổ, đã đóng hoặc còn trống quá 3 ngày được tự dọn khỏi máy chủ cho nhẹ — Sổ và phiếu trên máy không mất.</p>';
 function moBang(){
@@ -3657,7 +3672,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimesta
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 window.__cgpChay = true;
-const APP = "canga", TEN = "Cân Gà Pro", APP_VER = "2026-12-11-CGP14";
+const APP = "canga", TEN = "Cân Gà Pro", APP_VER = "2026-12-13-CGP15";
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -4478,7 +4493,7 @@ setInterval(() => { if(!document.hidden && G.u){ danhGia(); if(Date.now() - (G.l
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "canga", APP_VERSION = "2026-12-11-CGP14";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
+const APP_ID = "canga", APP_VERSION = "2026-12-13-CGP15";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -4688,7 +4703,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"canga", fbTen:"[DEFAULT]", buildMac:"2026-12-11-CGP14", ver:"GTT3" };
+const GT = { app:"canga", fbTen:"[DEFAULT]", buildMac:"2026-12-13-CGP15", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
@@ -6507,7 +6522,7 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, collection, query, where
 "use strict";
 if (window.__CGT2_NET__) return;
 const PROJ = "so-no-cc57a";
-const NET = window.__CGT2_NET__ = { ver: "CGT2", app: "cgp", ban: "2026-12-11-CGP14", uid: "", email: "", loi: "", san: false };
+const NET = window.__CGT2_NET__ = { ver: "CGT2", app: "cgp", ban: "2026-12-13-CGP15", uid: "", email: "", loi: "", san: false };
 try { const q = new URLSearchParams(location.search); if (q.get("view") || q.get("ct") || q.get("vt")) { NET.loi = "trang khách"; return; } } catch (e) {}
 const ngheTK = [];
 function baoTK(){ ngheTK.slice().forEach(f => { try { f(NET.uid); } catch (e) {} }); }
