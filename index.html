@@ -3765,7 +3765,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimesta
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 window.__cgpChay = true;
-const APP = "canga", TEN = "Cân Gà Pro", APP_VER = "2026-12-13-CGP17";
+const APP = "canga", TEN = "Cân Gà Pro", APP_VER = "2026-12-14-CGP18";
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -4872,7 +4872,7 @@ onAuthStateChanged(auth, u => {
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "canga", APP_VERSION = "2026-12-13-CGP17";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
+const APP_ID = "canga", APP_VERSION = "2026-12-14-CGP18";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -5082,7 +5082,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"canga", fbTen:"[DEFAULT]", buildMac:"2026-12-13-CGP17", ver:"GTT3" };
+const GT = { app:"canga", fbTen:"[DEFAULT]", buildMac:"2026-12-14-CGP18", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
@@ -6901,7 +6901,7 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, collection, query, where
 "use strict";
 if (window.__CGT2_NET__) return;
 const PROJ = "so-no-cc57a";
-const NET = window.__CGT2_NET__ = { ver: "CGT2", app: "cgp", ban: "2026-12-13-CGP17", uid: "", email: "", loi: "", san: false };
+const NET = window.__CGT2_NET__ = { ver: "CGT2", app: "cgp", ban: "2026-12-14-CGP18", uid: "", email: "", loi: "", san: false };
 try { const q = new URLSearchParams(location.search); if (q.get("view") || q.get("ct") || q.get("vt")) { NET.loi = "trang khách"; return; } } catch (e) {}
 const ngheTK = [];
 function baoTK(){ ngheTK.slice().forEach(f => { try { f(NET.uid); } catch (e) {} }); }
@@ -7003,7 +7003,7 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
 })();
 </script>
 <!-- ═══════════════ HẾT [CGT2] cổng nối máy chủ ═══════════════ -->
-<!-- ═══════════════ BẮT ĐẦU: [SMT1] 🧮 SIÊU MÁY TÍNH — thẻ Máy tính (165 máy, 2 trợ lý) · chỉ thêm, không sửa code cân ═══════════════ -->
+<!-- ═══════════════ BẮT ĐẦU: [SMT1] 🧮 SIÊU MÁY TÍNH — thẻ Máy tính (200 máy, 2 trợ lý) · chỉ thêm, không sửa code cân ═══════════════ -->
 <script id="smt-core">
 /* ═══════════════════════════════════════════════════════════════════════════════════════
    SIÊU MÁY TÍNH — LÕI TÍNH (đợt 1) · chạy được cả trong trình duyệt lẫn node (để chạy thử)
@@ -7013,7 +7013,7 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
 (function (G) {
   'use strict';
   var SMT = G.SMT = G.SMT || {};
-  SMT.VER = '2026-12-13-SMT2';
+  SMT.VER = '2026-12-14-SMT3';
 
   /* ───────────── TIỆN ÍCH SỐ ───────────── */
   function boDau(s) {
@@ -7301,7 +7301,9 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
     { k: 'ut_kv', v: '0.75;0.5;0.25;0', tu: '2023-01-01', den: '', vb: 'Quy chế tuyển sinh đại học (Bộ GD&ĐT), Phụ lục II', kiem: KIEM, ten: 'Điểm ưu tiên khu vực KV1; KV2-NT; KV2; KV3 (thang 30)' },
     { k: 'ut_dt', v: '2;1', tu: '2023-01-01', den: '', vb: 'Quy chế tuyển sinh đại học (Bộ GD&ĐT), Phụ lục II', kiem: KIEM, ten: 'Điểm ưu tiên đối tượng UT1; UT2 (thang 30)' },
     { k: 'ut_nguong', v: 22.5, tu: '2023-01-01', den: '', vb: 'Quy chế tuyển sinh đại học (Bộ GD&ĐT)', kiem: KIEM, ten: 'Tổng điểm (thang 30) từ đó điểm ưu tiên giảm dần: ưu tiên × (30 − tổng)/7,5' },
-    { k: 'kh_hs', v: '4:1.5;6:2;:2.5', tu: '2013-06-10', den: '', vb: 'TT 45/2013/TT-BTC, Phụ lục 2', kiem: '', ten: 'Hệ số khấu hao số dư giảm dần theo thời gian sử dụng (năm)' }
+    { k: 'kh_hs', v: '4:1.5;6:2;:2.5', tu: '2013-06-10', den: '', vb: 'TT 45/2013/TT-BTC, Phụ lục 2', kiem: '', ten: 'Hệ số khấu hao số dư giảm dần theo thời gian sử dụng (năm)' },
+    { k: 'cham_nop', v: 0.03, tu: '2020-07-01', den: '2026-06-30', vb: 'Luật Quản lý thuế 38/2019/QH14, Điều 59', kiem: KIEM, ten: 'Tiền chậm nộp thuế (% số thuế chậm nộp mỗi ngày)' },
+    { k: 'cham_nop', v: 0.03, tu: '2026-07-01', den: '', vb: 'Luật Quản lý thuế 108/2025/QH15 (mục tiền chậm nộp; Chính phủ có thể điều chỉnh mức)', kiem: '', ten: 'Tiền chậm nộp thuế (% số thuế chậm nộp mỗi ngày)' }
   ];
   SMT.LUAT_GOC = LUAT_GOC;
   var LUAT_DE = [];   /* Quản Trị ghi đè (billing/smt.luat) */
@@ -10818,6 +10820,649 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
     hd: 'Dùng 1 GB = 1000 MB như nhà mạng và ổ cứng ghi.' });
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script id="smt-ds6">
+/* ═══════════════════════════════════════════════════════════════════════════════════════
+   SIÊU MÁY TÍNH — DANH MỤC ĐỢT 6 (35 máy, đủ ~200 theo bản thiết kế): đời sống, học tập,
+   kế toán, giám đốc – kho, lương – giờ công, tiền – vay, nhà nước, xây dựng, chăn nuôi, pha loãng.
+   Định mức tùy nơi đều để người dùng tự gõ (không đoán số).
+   ═══════════════════════════════════════════════════════════════════════════════════════ */
+(function (G) {
+  'use strict';
+  var S = G.SMT, so = S.so, tien = S.tien, them = S.them, H = S.H;
+  var K = H.K, B = H.B, dsSo = H.dsSo;
+  var N = 864e5;
+  function hn() { return S.ngay.homNay(); }
+  function dong(s) { return String(s || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); }
+  function tachDong(x, n) { var p = x.split(/\s+/), a = []; while (p.length && a.length < n && /^-?[\d.,]+$/.test(p[p.length - 1])) a.unshift(S.docSo(p.pop())); return { ten: p.join(' '), so: a }; }
+  function pt(x, d) { return so(x * 100, d == null ? 2 : d) + '%'; }
+  function cong(d, n) { return new Date(d.getTime() + n * N); }
+  /* ngày lễ, Tết của 1 năm (giống máy "Ngày làm việc") */
+  function leNam(y, canh) {
+    var o = {}, l = S.layLuat('le_duong', y + '-06-30', canh);
+    String(l ? l.v : '').split(';').forEach(function (x) { var p = x.split('/'); if (p.length === 2) o[y + '-' + ('0' + p[1]).slice(-2) + '-' + ('0' + p[0]).slice(-2)] = 'Lễ ' + x; });
+    var lm = S.layLuat('le_moi', y + '-12-31');
+    if (lm && lm.r.tu <= y + '-12-31') { S.layLuat('le_moi', y + '-12-31', canh); String(lm.v).split(';').forEach(function (x) { var p = x.split('/'); if (p.length !== 2) return; var kk = y + '-' + ('0' + p[1]).slice(-2) + '-' + ('0' + p[0]).slice(-2); if (kk >= lm.r.tu && (!lm.r.den || kk <= lm.r.den)) o[kk] = 'Lễ ' + x; }); }
+    var gt = S.am.amSangDuong(10, 3, y, 0); if (gt) o[gt[2] + '-' + ('0' + gt[1]).slice(-2) + '-' + ('0' + gt[0]).slice(-2)] = 'Giỗ Tổ';
+    var tet = S.am.amSangDuong(1, 1, y, 0);
+    if (tet) for (var i = -1; i <= 3; i++) o[S.ngay.chuoi(new Date(Date.UTC(tet[2], tet[1] - 1, tet[0]) + i * N))] = 'Tết';
+    return o;
+  }
+  /* lãi suất kỳ r sao cho Σ pay/(1+r)^k (k=1..n) = pv — chia đôi */
+  function laiKy(pv, pay, n) {
+    if (!(pv > 0) || !(pay > 0) || !(n >= 1)) return NaN;
+    if (pay * n <= pv + 1e-9) return pay * n < pv - 1e-6 ? NaN : 0;
+    var lo = 0, hi = 1;
+    for (var i = 0; i < 200; i++) {
+      var m = (lo + hi) / 2, v = pay * (1 - Math.pow(1 + m, -n)) / m;
+      if (v > pv) lo = m; else hi = m;
+    }
+    return (lo + hi) / 2;
+  }
+  function docGio(s) {
+    var t = String(s || '').trim().toLowerCase().replace(/g$/, '').replace(/[h.]/, ':').replace(/:$/, '');
+    var m = t.match(/^(\d{1,2})(?::(\d{1,2}))?$/); if (!m) return NaN;
+    var h = +m[1], p = m[2] == null ? 0 : +m[2]; if (h > 24 || p > 59) return NaN;
+    return h + p / 60;
+  }
+
+  /* ══════════════ CƠ BẢN & ĐỜI SỐNG ══════════════ */
+  them({ id: 'lamtron', ten: 'Làm tròn số tiền', nhom: 'coban', vai: ['dan', 'cty', 'nn'], ic: '🪙',
+    tu: 'lam tron so tien tron nghin tron chuc nghin lam tron len xuong gia ban le tien le',
+    o: [{ k: 'x', nhan: 'Số tiền', kieu: 'so' }, { k: 'b', nhan: 'Làm tròn đến', kieu: 'chon', mac: '1000', chon: [['100', '100 đ'], ['500', '500 đ'], ['1000', '1.000 đ'], ['5000', '5.000 đ'], ['10000', '10.000 đ'], ['100000', '100.000 đ'], ['1000000', '1 triệu']] },
+      { k: 'kieu', nhan: 'Cách làm tròn', kieu: 'chon', mac: 'gan', chon: [['gan', 'Gần nhất (5 trở lên thì lên)'], ['len', 'Luôn lên'], ['xuong', 'Luôn xuống']] }],
+    tinh: function (v, r) {
+      var b = +v.b, q = v.x / b, y = (v.kieu === 'len' ? Math.ceil(q - 1e-9) : v.kieu === 'xuong' ? Math.floor(q + 1e-9) : Math.round(q)) * b;
+      B(r, so(v.x) + ' ÷ ' + so(b) + ' = ' + so(q, 4) + ' → ' + so(y / b) + ' × ' + so(b));
+      K(r, 'Số sau làm tròn', tien(y), true); K(r, 'Chênh lệch', (y - v.x >= 0 ? '+' : '') + tien(y - v.x));
+      r.so.y = y; return r;
+    },
+    vd: [{ v: { x: '12345', b: '1000', kieu: 'gan' }, so: { y: 12000 } }, { v: { x: '12345', b: '1000', kieu: 'len' }, so: { y: 13000 } }, { v: { x: '12740', b: '500', kieu: 'xuong' }, so: { y: 12500 } }],
+    hd: 'Dùng khi ghi giá bán lẻ, tính tiền thối, chia tiền.' });
+
+  them({ id: 'tilebd', ten: 'Tỉ lệ bản đồ', nhom: 'coban', vai: ['hs', 'gv', 'xd', 'dan'], ic: '🗺️',
+    tu: 'ti le ban do 1 25000 khoang cach thuc te tren ban do cm km do thi dia ly ban ve',
+    o: [{ k: 'n', nhan: 'Tỉ lệ 1 : …', kieu: 'so', min: 1, giai: 'Gõ mẫu số, ví dụ bản đồ 1:25.000 thì gõ 25000.' },
+      { k: 'kieu', nhan: 'Đổi', kieu: 'chon', mac: 'bd', chon: [['bd', 'Trên bản đồ → ngoài thực tế'], ['tt', 'Ngoài thực tế → trên bản đồ']] },
+      { k: 'cm', nhan: 'Độ dài trên bản đồ (cm)', kieu: 'so', min: 0, hien: function (v) { return v.kieu !== 'tt'; } },
+      { k: 'm', nhan: 'Độ dài thực tế (m)', kieu: 'so', min: 0, hien: function (v) { return v.kieu === 'tt'; } }],
+    tinh: function (v, r) {
+      if (v.kieu === 'tt') { var c = v.m * 100 / v.n; B(r, so(v.m) + ' m = ' + so(v.m * 100) + ' cm ÷ ' + so(v.n)); K(r, 'Trên bản đồ', so(c, 4) + ' cm', true); r.so.cm = c; return r; }
+      var m = v.cm * v.n / 100; B(r, so(v.cm) + ' cm × ' + so(v.n) + ' = ' + so(v.cm * v.n) + ' cm');
+      K(r, 'Ngoài thực tế', so(m, 3) + ' m', true); K(r, 'Bằng', so(m / 1000, 4) + ' km'); r.so.m = m; return r;
+    },
+    vd: [{ v: { n: '25000', kieu: 'bd', cm: '4' }, so: { m: 1000 } }, { v: { n: '50000', kieu: 'tt', m: '2500' }, so: { cm: 5 } }],
+    hd: 'Tỉ lệ 1:n nghĩa là 1 cm trên bản đồ bằng n cm ngoài thực tế.' });
+
+  them({ id: 'chiatro', ten: 'Chia tiền điện, nước phòng trọ theo công tơ', nhom: 'coban', vai: ['dan'], ic: '🏘️',
+    tu: 'chia tien dien nuoc phong tro cong to dong ho chi so cu chi so moi so dien so khoi nha tro tien phong',
+    o: [{ k: 'ds', nhan: 'Mỗi dòng: tên phòng, chỉ số cũ, chỉ số mới', kieu: 'ds', goi: 'Phòng 1 120 250\nPhòng 2 300 380' },
+      { k: 'gia', nhan: 'Đơn giá mỗi số (đ/kWh hoặc đ/m³)', kieu: 'so', min: 0 },
+      { k: 'chung', nhan: 'Phí chung chia đều các phòng (đ)', kieu: 'so', mac: '0', min: 0, batBuoc: false, giai: 'Ví dụ tiền rác, đèn cầu thang. Để 0 nếu không có.' }],
+    tinh: function (v, r) {
+      var d = dong(v.ds); if (!d.length) return { loi: 'Chưa nhập phòng nào' }; if (d.length > 200) return { loi: 'Tối đa 200 phòng' };
+      var ch = isNaN(v.chung) ? 0 : v.chung, moi = ch / d.length, tong = 0, dongB = [];
+      for (var i = 0; i < d.length; i++) {
+        var t = tachDong(d[i], 2); if (t.so.length < 2 || t.so.some(function (x) { return !isFinite(x); })) return { loi: 'Dòng ' + (i + 1) + ' cần: tên, chỉ số cũ, chỉ số mới' };
+        var sd = t.so[1] - t.so[0]; if (sd < 0) return { loi: 'Dòng ' + (i + 1) + ': chỉ số mới nhỏ hơn chỉ số cũ' };
+        var tt = sd * v.gia + moi; tong += tt; r.so['t' + i] = tt;
+        dongB.push([t.ten || ('Phòng ' + (i + 1)), so(sd), tien(sd * v.gia), tien(moi), tien(tt)]);
+      }
+      r.bang = { dau: ['Phòng', 'Số dùng', 'Tiền theo số', 'Phí chung', 'Phải trả'], dong: dongB };
+      B(r, 'Mỗi phòng = (mới − cũ) × ' + so(v.gia) + (ch ? ' + ' + so(ch) + ' ÷ ' + d.length : ''));
+      K(r, 'Tổng thu', tien(tong), true); r.so.tong = tong;
+      r.canh.push('Nếu bên điện, nước tính giá bậc thang cho cả công tơ tổng thì đơn giá trung bình mỗi số sẽ khác — gõ đơn giá chủ nhà áp dụng.');
+      return r;
+    },
+    vd: [{ v: { ds: 'P1 120 250\nP2 300 380', gia: '3500', chung: '60000' }, so: { t0: 485000, t1: 310000, tong: 795000 } }, { v: { ds: 'A 0 10', gia: '20000', chung: '0' }, so: { tong: 200000 } }],
+    hd: 'Mỗi phòng một dòng; số cuối dòng là chỉ số mới.' });
+
+  /* ══════════════ KỸ THUẬT SỐ ══════════════ */
+  them({ id: 'ean', ten: 'Mã vạch EAN-13, EAN-8: số kiểm tra', nhom: 'so', vai: ['cty', 'dan'], ic: '🏷️',
+    tu: 'ma vach ean 13 ean 8 so kiem tra check digit barcode 893 ma san pham kiem tra ma vach dung sai',
+    o: [{ k: 'ma', nhan: 'Dãy số mã vạch', kieu: 'chu', goi: 'vd 893520490001', giai: 'Gõ 12 số (hoặc 7 số) để tính số cuối; gõ đủ 13 số (hoặc 8 số) để kiểm tra mã đúng hay sai.' }],
+    tinh: function (v, r) {
+      var m = String(v.ma || '').replace(/[\s-]/g, '');
+      if (!/^\d+$/.test(m) || [7, 8, 12, 13].indexOf(m.length) < 0) return { loi: 'Cần 7, 8, 12 hoặc 13 chữ số' };
+      var than = (m.length === 8 || m.length === 13) ? m.slice(0, -1) : m, s = 0;
+      for (var i = 0; i < than.length; i++) { var w = (than.length - i) % 2 === 1 ? 3 : 1; s += +than[i] * w; }
+      var cs = (10 - s % 10) % 10;
+      B(r, 'Nhân xen kẽ 3 và 1 từ phải sang, tổng = ' + s + '; số kiểm tra = (10 − ' + (s % 10) + ') mod 10 = ' + cs);
+      K(r, 'Số kiểm tra', String(cs), true); K(r, 'Mã đầy đủ', than + cs);
+      r.so.cs = cs;
+      if (than.length !== m.length) { var dung = +m.slice(-1) === cs; K(r, 'Mã đã gõ', dung ? '✅ Đúng' : '❌ Sai — số cuối phải là ' + cs, true); r.so.dung = dung ? 1 : 0; }
+      if (/^893/.test(than)) r.canh.push('Đầu 893 là mã quốc gia Việt Nam do GS1 cấp; mã đúng số kiểm tra chưa chắc đã được đăng ký.');
+      return r;
+    },
+    vd: [{ v: { ma: '400638133393' }, so: { cs: 1 } }, { v: { ma: '96385074' }, so: { cs: 4, dung: 1 } }, { v: { ma: '4006381333932' }, so: { dung: 0 } }],
+    hd: 'Chỉ kiểm số cuối có đúng công thức hay không.' });
+
+  /* ══════════════ HỌC TẬP ══════════════ */
+  them({ id: 'thangdiem', ten: 'Quy đổi thang điểm', nhom: 'hoc', vai: ['hs', 'sv', 'gv'], ic: '🔁',
+    tu: 'quy doi thang diem he 10 he 4 he 100 thang 20 doi diem tuyen tinh diem chuan hoa',
+    o: [{ k: 'x', nhan: 'Điểm cần đổi', kieu: 'so' }, { k: 'a0', nhan: 'Thang gốc: thấp nhất', kieu: 'so', mac: '0' }, { k: 'a1', nhan: 'Thang gốc: cao nhất', kieu: 'so', mac: '10' },
+      { k: 'b0', nhan: 'Thang mới: thấp nhất', kieu: 'so', mac: '0' }, { k: 'b1', nhan: 'Thang mới: cao nhất', kieu: 'so', mac: '4' }],
+    tinh: function (v, r) {
+      if (v.a1 === v.a0) return { loi: 'Thang gốc phải có cao nhất khác thấp nhất' };
+      if (v.x < Math.min(v.a0, v.a1) || v.x > Math.max(v.a0, v.a1)) return { loi: 'Điểm nằm ngoài thang gốc' };
+      var y = (v.x - v.a0) / (v.a1 - v.a0) * (v.b1 - v.b0) + v.b0;
+      B(r, '(' + so(v.x) + ' − ' + so(v.a0) + ') ÷ (' + so(v.a1) + ' − ' + so(v.a0) + ') × (' + so(v.b1) + ' − ' + so(v.b0) + ') + ' + so(v.b0));
+      K(r, 'Điểm thang mới', so(y, 4), true); r.so.y = y;
+      r.canh.push('Đây là quy đổi tỉ lệ thẳng. Đổi điểm hệ 10 sang hệ 4 để xét tốt nghiệp thì dùng bảng của trường (máy "Điểm GPA").');
+      return r;
+    },
+    vd: [{ v: { x: '7', a0: '0', a1: '10', b0: '0', b1: '4' }, so: { y: 2.8 } }, { v: { x: '8.5', a0: '0', a1: '10', b0: '0', b1: '4' }, so: { y: 3.4 } }, { v: { x: '75', a0: '0', a1: '100', b0: '0', b1: '10' }, so: { y: 7.5 } }],
+    hd: 'Thang ngược (điểm thấp là tốt) cũng dùng được: gõ thấp nhất lớn hơn cao nhất.' });
+
+  them({ id: 'ielts', ten: 'Điểm IELTS tổng (Overall)', nhom: 'hoc', vai: ['hs', 'sv', 'gv'], ic: '🇬🇧',
+    tu: 'ielts overall band diem tong nghe doc viet noi listening reading writing speaking lam tron 0.5',
+    o: [{ k: 'l', nhan: 'Nghe (Listening)', kieu: 'so', min: 0, max: 9 }, { k: 'rd', nhan: 'Đọc (Reading)', kieu: 'so', min: 0, max: 9 },
+      { k: 'w', nhan: 'Viết (Writing)', kieu: 'so', min: 0, max: 9 }, { k: 's', nhan: 'Nói (Speaking)', kieu: 'so', min: 0, max: 9 }],
+    tinh: function (v, r) {
+      var m = (v.l + v.rd + v.w + v.s) / 4, f = m - Math.floor(m), y = Math.floor(m) + (f < 0.25 - 1e-9 ? 0 : f < 0.75 - 1e-9 ? 0.5 : 1);
+      B(r, 'Trung bình = (' + [v.l, v.rd, v.w, v.s].map(function (x) { return so(x); }).join(' + ') + ') ÷ 4 = ' + so(m, 3));
+      B(r, 'Phần lẻ dưới 0,25 làm tròn xuống; từ 0,25 lên 0,5; từ 0,75 lên 1');
+      K(r, 'Overall', so(y, 1), true); r.so.y = y; return r;
+    },
+    vd: [{ v: { l: '6.5', rd: '6.5', w: '5', s: '7' }, so: { y: 6.5 } }, { v: { l: '6', rd: '6', w: '6', s: '6.5' }, so: { y: 6 } }, { v: { l: '7.5', rd: '7.5', w: '7', s: '7' }, so: { y: 7.5 } }],
+    hd: 'Cách làm tròn theo hướng dẫn công khai của IELTS.' });
+
+  /* ══════════════ ĐẠI HỌC ══════════════ */
+  them({ id: 'kiemdinht', ten: 'Kiểm định t một mẫu (so trung bình)', nhom: 'dhoc', vai: ['sv', 'gv', 'cty'], ic: '⚖️',
+    tu: 'kiem dinh t student mot mau p value gia thuyet h0 trung binh muc y nghia 0.05 thong ke cap doi',
+    o: [{ k: 'kieu', nhan: 'Nhập', kieu: 'chon', mac: 'tk', chon: [['tk', 'Cỡ mẫu, trung bình, độ lệch chuẩn mẫu'], ['ds', 'Dãy số liệu (hoặc hiệu số cặp)']] },
+      { k: 'ds', nhan: 'Số liệu', kieu: 'ds', hien: function (v) { return v.kieu === 'ds'; } },
+      { k: 'n', nhan: 'Cỡ mẫu n', kieu: 'so', min: 2, nguyen: true, hien: function (v) { return v.kieu === 'tk'; } }, { k: 'tb', nhan: 'Trung bình mẫu', kieu: 'so', hien: function (v) { return v.kieu === 'tk'; } },
+      { k: 's', nhan: 'Độ lệch chuẩn mẫu s', kieu: 'so', min: 0, hien: function (v) { return v.kieu === 'tk'; } },
+      { k: 'mu', nhan: 'Giá trị so sánh μ₀ (giả thuyết H₀)', kieu: 'so', mac: '0' },
+      { k: 'phia', nhan: 'Đối thuyết', kieu: 'chon', mac: '2', chon: [['2', 'μ ≠ μ₀ (hai phía)'], ['tren', 'μ > μ₀'], ['duoi', 'μ < μ₀']] },
+      { k: 'a', nhan: 'Mức ý nghĩa α', kieu: 'chon', mac: '0.05', chon: [['0.1', '0,10'], ['0.05', '0,05'], ['0.01', '0,01']] }],
+    tinh: function (v, r) {
+      var n = v.n, tb = v.tb, s = v.s;
+      if (v.kieu === 'ds') { var d = dsSo(v.ds, 10000); if (!d || d.length < 2) return { loi: 'Cần ít nhất 2 số liệu' }; n = d.length; tb = d.reduce(function (a, b) { return a + b; }) / n; s = Math.sqrt(d.reduce(function (a, b) { return a + (b - tb) * (b - tb); }, 0) / (n - 1)); }
+      if (!(s > 0)) return { loi: 'Độ lệch chuẩn phải lớn hơn 0' };
+      var t = (tb - v.mu) / (s / Math.sqrt(n)), df = n - 1, F = H.tCDF(t, df), p = v.phia === 'tren' ? 1 - F : v.phia === 'duoi' ? F : 2 * Math.min(F, 1 - F), a = parseFloat(v.a);
+      B(r, 't = (' + so(tb, 6) + ' − ' + so(v.mu) + ') ÷ (' + so(s, 6) + ' ÷ √' + n + ') = ' + so(t, 6) + ', bậc tự do ' + df);
+      K(r, 'Giá trị p', so(p, 6), true); K(r, 'Thống kê t', so(t, 6)); K(r, 'Kết luận (α = ' + so(a) + ')', p < a ? 'Bác bỏ H₀: khác biệt có ý nghĩa thống kê' : 'Chưa đủ cơ sở bác bỏ H₀', true);
+      K(r, 'Trung bình', so(tb, 6)); K(r, 'Độ lệch chuẩn mẫu', so(s, 6));
+      r.so.t = t; r.so.p = p; return r;
+    },
+    vd: [{ v: { kieu: 'tk', n: '25', tb: '52', s: '5', mu: '50', phia: '2', a: '0.05' }, so: { t: 2, p: 0.056939849936591604 }, sai: 1e-7 }, { v: { kieu: 'ds', ds: '5.1 4.9 5.3 5.0 5.2', mu: '5', phia: '2', a: '0.05' }, so: { p: 0.2301996410805 }, sai: 1e-7 }],
+    hd: 'So sánh trước – sau trên cùng đối tượng: gõ dãy hiệu số từng cặp, μ₀ = 0.' });
+
+  /* ══════════════ KẾ TOÁN ══════════════ */
+  them({ id: 'markup', ten: 'Giá bán từ giá vốn (markup, biên lãi)', nhom: 'ketoan', vai: ['cty', 'dan'], ic: '🏷️',
+    tu: 'gia ban tu gia von markup bien loi nhuan cong loi bao nhieu phan tram lai tren gia ban lai tren gia von dinh gia',
+    o: [{ k: 'von', nhan: 'Giá vốn 1 sản phẩm (đ)', kieu: 'so', min: 0 },
+      { k: 'kieu', nhan: 'Tính lãi theo', kieu: 'chon', mac: 'mu', chon: [['mu', '% trên giá vốn (markup)'], ['bien', '% trên giá bán (biên lãi)']] },
+      { k: 'p', nhan: 'Tỉ lệ lãi (%)', kieu: 'so', min: 0 }],
+    tinh: function (v, r) {
+      var g;
+      if (v.kieu === 'bien') { if (v.p >= 100) return { loi: 'Biên lãi trên giá bán phải dưới 100%' }; g = v.von / (1 - v.p / 100); B(r, 'Giá bán = ' + so(v.von) + ' ÷ (1 − ' + so(v.p) + '%)'); }
+      else { g = v.von * (1 + v.p / 100); B(r, 'Giá bán = ' + so(v.von) + ' × (1 + ' + so(v.p) + '%)'); }
+      var lai = g - v.von;
+      K(r, 'Giá bán', tien(g), true); K(r, 'Tiền lãi 1 sản phẩm', tien(lai));
+      K(r, 'Lãi trên giá vốn (markup)', v.von > 0 ? pt(lai / v.von) : '—'); K(r, 'Lãi trên giá bán (biên)', g > 0 ? pt(lai / g) : '—');
+      r.so.g = g; r.so.mu = v.von > 0 ? lai / v.von : NaN; r.so.bien = g > 0 ? lai / g : NaN; return r;
+    },
+    vd: [{ v: { von: '100000', kieu: 'mu', p: '25' }, so: { g: 125000, bien: 0.2 } }, { v: { von: '100000', kieu: 'bien', p: '20' }, so: { g: 125000, mu: 0.25 } }],
+    hd: 'Cộng lãi 25% trên giá vốn chỉ bằng 20% trên giá bán — đừng nhầm hai cách.' });
+
+  them({ id: 'giathanh', ten: 'Giá thành sản phẩm', nhom: 'ketoan', vai: ['cty'], ic: '🏭',
+    tu: 'gia thanh san pham tong gia thanh gia thanh don vi chi phi nguyen vat lieu nhan cong san xuat chung do dang dau ky cuoi ky',
+    o: [{ k: 'dk', nhan: 'Dở dang đầu kỳ (đ)', kieu: 'so', mac: '0', min: 0, batBuoc: false }, { k: 'nvl', nhan: 'Nguyên vật liệu trực tiếp (đ)', kieu: 'so', min: 0 },
+      { k: 'nc', nhan: 'Nhân công trực tiếp (đ)', kieu: 'so', min: 0 }, { k: 'sxc', nhan: 'Sản xuất chung (đ)', kieu: 'so', mac: '0', min: 0 },
+      { k: 'ck', nhan: 'Dở dang cuối kỳ (đ)', kieu: 'so', mac: '0', min: 0, batBuoc: false }, { k: 'sl', nhan: 'Số sản phẩm hoàn thành', kieu: 'so', min: 1 }],
+    tinh: function (v, r) {
+      var dk = isNaN(v.dk) ? 0 : v.dk, ck = isNaN(v.ck) ? 0 : v.ck, cp = v.nvl + v.nc + v.sxc, Z = dk + cp - ck;
+      if (Z < 0) return { loi: 'Dở dang cuối kỳ lớn hơn tổng chi phí — kiểm lại số liệu' };
+      B(r, 'Tổng giá thành = ' + so(dk) + ' + ' + so(cp) + ' − ' + so(ck) + ' = ' + so(Z));
+      K(r, 'Tổng giá thành', tien(Z), true); K(r, 'Giá thành 1 sản phẩm', tien(Z / v.sl) + ' (' + so(Z / v.sl, 2) + ')', true);
+      r.bang = { dau: ['Khoản mục', 'Số tiền', 'Tỉ trọng'], dong: [['Nguyên vật liệu', tien(v.nvl), cp ? pt(v.nvl / cp, 1) : '—'], ['Nhân công', tien(v.nc), cp ? pt(v.nc / cp, 1) : '—'], ['Sản xuất chung', tien(v.sxc), cp ? pt(v.sxc / cp, 1) : '—']] };
+      r.so.Z = Z; r.so.z = Z / v.sl; return r;
+    },
+    vd: [{ v: { dk: '5000000', nvl: '40000000', nc: '15000000', sxc: '10000000', ck: '6000000', sl: '1000' }, so: { Z: 64000000, z: 64000 } }, { v: { nvl: '1000', nc: '500', sxc: '0', sl: '3' }, so: { z: 500 } }],
+    hd: 'Phương pháp giản đơn (trực tiếp).' });
+
+  them({ id: 'chamnop', ten: 'Tiền chậm nộp thuế', nhom: 'ketoan', vai: ['cty', 'dan'], ic: '⏰',
+    tu: 'tien cham nop thue phat cham nop 0.03 mot ngay qua han nop thue tinh lai cham nop',
+    luat: ['cham_nop'],
+    o: [{ k: 'x', nhan: 'Số tiền thuế chậm nộp (đ)', kieu: 'so', min: 0 }, { k: 'han', nhan: 'Hạn nộp (ngày cuối cùng)', kieu: 'ngay' }, { k: 'nop', nhan: 'Ngày nộp tiền', kieu: 'ngay', mac: hn }],
+    tinh: function (v, r) {
+      var a = S.ngay.docNgay(v.han), b = S.ngay.docNgay(v.nop), n = Math.round((b - a) / N) - 1;
+      if (n > 3660) return { loi: 'Khoảng tối đa 10 năm' };
+      if (n <= 0) { K(r, 'Tiền chậm nộp', '0 đ — nộp đúng hạn', true); r.so.ngay = 0; r.so.tien = 0; return r; }
+      var t = 0, muc = {}, c = [];
+      for (var i = 1; i <= n; i++) { var s = S.ngay.chuoi(cong(a, i)), l = S.layLuat('cham_nop', s, i === 1 || i === n ? c : null); var p = l ? l.v : 0; t += v.x * p / 100; muc[p] = (muc[p] || 0) + 1; }
+      c.forEach(function (x) { if (r.canh.indexOf(x) < 0) r.canh.push(x); });
+      B(r, 'Tính từ ngày ' + S.ngay.vn(cong(a, 1)) + ' đến ngày ' + S.ngay.vn(cong(b, -1)) + ' = ' + n + ' ngày');
+      Object.keys(muc).forEach(function (p) { B(r, so(v.x) + ' × ' + so(+p) + '% × ' + muc[p] + ' ngày'); });
+      K(r, 'Tiền chậm nộp', tien(t), true); K(r, 'Số ngày chậm', n + ' ngày'); K(r, 'Tổng phải nộp', tien(v.x + t));
+      r.canh.push('Chưa tính các trường hợp được miễn, không tính tiền chậm nộp; số liệu chính thức theo thông báo của cơ quan thuế.');
+      r.so.ngay = n; r.so.tien = t; return r;
+    },
+    vd: [{ v: { x: '10000000', han: '2026-01-20', nop: '2026-01-31' }, so: { ngay: 10, tien: 30000 } }, { v: { x: '50000000', han: '2026-06-10', nop: '2026-08-15' }, so: { ngay: 65, tien: 975000 } }],
+    hd: 'Tính từ ngày liền sau hạn nộp đến ngày liền trước ngày nộp tiền.' });
+
+  them({ id: 'ckthanhtoan', ten: 'Chiết khấu thanh toán sớm (2/10, net 30)', nhom: 'ketoan', vai: ['cty'], ic: '⏩',
+    tu: 'chiet khau thanh toan som 2 10 net 30 tra som duoc giam co nen tra som chi phi bo chiet khau',
+    o: [{ k: 'd', nhan: 'Chiết khấu nếu trả sớm (%)', kieu: 'so', min: 0, max: 99 }, { k: 'n', nhan: 'Trả trong vòng (ngày)', kieu: 'so', min: 0 }, { k: 'h', nhan: 'Hạn trả đủ tiền (ngày)', kieu: 'so', min: 1 },
+      { k: 'x', nhan: 'Giá trị hóa đơn (đ)', kieu: 'so', min: 0, batBuoc: false }],
+    tinh: function (v, r) {
+      if (v.h <= v.n) return { loi: 'Hạn trả đủ phải dài hơn thời gian được chiết khấu' };
+      var c = v.d / (100 - v.d) * 365 / (v.h - v.n);
+      B(r, so(v.d) + ' ÷ (100 − ' + so(v.d) + ') × 365 ÷ (' + so(v.h) + ' − ' + so(v.n) + ')');
+      K(r, 'Chi phí nếu bỏ chiết khấu (quy ra lãi năm)', pt(c), true);
+      if (v.x > 0) K(r, 'Tiền được giảm nếu trả sớm', tien(v.x * v.d / 100));
+      r.canh.push('Nếu lãi vay ngân hàng thấp hơn con số trên thì vay để trả sớm vẫn có lợi.');
+      r.so.c = c; return r;
+    },
+    vd: [{ v: { d: '2', n: '10', h: '30' }, so: { c: 0.37244897959183676 } }, { v: { d: '1', n: '15', h: '45' }, so: { c: 0.1228956228956229 } }],
+    hd: '2/10 net 30: giảm 2% nếu trả trong 10 ngày, không thì trả đủ trong 30 ngày.' });
+
+  /* ══════════════ GIÁM ĐỐC, KHO, SẢN XUẤT ══════════════ */
+  them({ id: 'roi', ten: 'ROI, ROE, ROA', nhom: 'quantri', vai: ['cty'], ic: '📊',
+    tu: 'roi roe roa ty suat loi nhuan tren von dau tu von chu so huu tong tai san hieu qua dau tu',
+    o: [{ k: 'ln', nhan: 'Lợi nhuận sau thuế (đ)', kieu: 'so' }, { k: 'von', nhan: 'Vốn đầu tư (đ) — để tính ROI', kieu: 'so', min: 0, batBuoc: false },
+      { k: 'cs', nhan: 'Vốn chủ sở hữu (đ) — để tính ROE', kieu: 'so', min: 0, batBuoc: false }, { k: 'ts', nhan: 'Tổng tài sản (đ) — để tính ROA', kieu: 'so', min: 0, batBuoc: false }],
+    tinh: function (v, r) {
+      var co = false;
+      [['von', 'ROI', 'roi'], ['cs', 'ROE', 'roe'], ['ts', 'ROA', 'roa']].forEach(function (x) {
+        if (v[x[0]] > 0) { var y = v.ln / v[x[0]]; co = true; K(r, x[1], pt(y), true); B(r, x[1] + ' = ' + so(v.ln) + ' ÷ ' + so(v[x[0]])); r.so[x[2]] = y; }
+      });
+      if (!co) return { loi: 'Nhập ít nhất một trong: vốn đầu tư, vốn chủ sở hữu, tổng tài sản' };
+      r.canh.push('Nên dùng số bình quân đầu kỳ và cuối kỳ của vốn, tài sản để so sánh giữa các năm.');
+      return r;
+    },
+    vd: [{ v: { ln: '200000000', von: '1000000000', cs: '800000000', ts: '2000000000' }, so: { roi: 0.2, roe: 0.25, roa: 0.1 } }, { v: { ln: '-50000000', cs: '500000000' }, so: { roe: -0.1 } }],
+    hd: 'Chỉ nhập ô nào có số; ô trống thì bỏ qua chỉ số đó.' });
+
+  them({ id: 'tangtruong', ten: 'Tăng trưởng, tăng trưởng bình quân năm (CAGR)', nhom: 'quantri', vai: ['cty', 'nn', 'sv'], ic: '📈',
+    tu: 'tang truong phan tram tang truong binh quan nam cagr doanh thu tang bao nhieu phan tram moi nam',
+    o: [{ k: 'a', nhan: 'Giá trị đầu', kieu: 'so', min: 0 }, { k: 'b', nhan: 'Giá trị cuối', kieu: 'so', min: 0 }, { k: 'n', nhan: 'Số năm (kỳ) giữa hai mốc', kieu: 'so', mac: '1', min: 0.01 }],
+    tinh: function (v, r) {
+      if (!(v.a > 0)) return { loi: 'Giá trị đầu phải lớn hơn 0' };
+      var g = v.b / v.a - 1, c = Math.pow(v.b / v.a, 1 / v.n) - 1;
+      B(r, 'Tăng = ' + so(v.b) + ' ÷ ' + so(v.a) + ' − 1'); B(r, 'Bình quân mỗi kỳ = (' + so(v.b) + ' ÷ ' + so(v.a) + ')^(1/' + so(v.n) + ') − 1');
+      K(r, 'Tăng cả giai đoạn', pt(g), true); K(r, 'Bình quân mỗi năm (kỳ)', pt(c), true);
+      r.so.g = g; r.so.c = c; return r;
+    },
+    vd: [{ v: { a: '100', b: '200', n: '5' }, so: { g: 1, c: 0.1486983549970351 } }, { v: { a: '120', b: '150', n: '1' }, so: { c: 0.25 } }],
+    hd: 'Bình quân là tăng đều mỗi năm bao nhiêu % thì từ giá trị đầu ra giá trị cuối.' });
+
+  them({ id: 'kltinh', ten: 'Khối lượng tịnh (trừ bì, trừ tạp)', nhom: 'quantri', vai: ['cty', 'dan', 'nong'], ic: '⚖️',
+    tu: 'khoi luong tinh tru bi tru tap tru am can ca bi bao long ro so khoi luong hang thuc nhan',
+    o: [{ k: 'tong', nhan: 'Tổng cân cả bì (kg)', kieu: 'so', min: 0 }, { k: 'sb', nhan: 'Số bao, lồng, rổ', kieu: 'so', mac: '0', min: 0, nguyen: true },
+      { k: 'b1', nhan: 'Bì mỗi bao, lồng (kg)', kieu: 'so', mac: '0', min: 0 }, { k: 'tap', nhan: 'Trừ tạp chất, độ ẩm (%)', kieu: 'so', mac: '0', min: 0, max: 100 },
+      { k: 'gia', nhan: 'Đơn giá (đ/kg)', kieu: 'so', min: 0, batBuoc: false }],
+    tinh: function (v, r) {
+      var bi = v.sb * v.b1, net = v.tong - bi; if (net < 0) return { loi: 'Tổng bì lớn hơn tổng cân' };
+      var sau = net * (1 - v.tap / 100);
+      B(r, 'Bì = ' + so(v.sb) + ' × ' + so(v.b1) + ' = ' + so(bi) + ' kg; tịnh = ' + so(v.tong) + ' − ' + so(bi) + ' = ' + so(net, 3) + ' kg');
+      if (v.tap) B(r, 'Trừ ' + so(v.tap) + '%: ' + so(net, 3) + ' × ' + so(1 - v.tap / 100, 4));
+      K(r, 'Khối lượng tính tiền', so(sau, 3) + ' kg', true); K(r, 'Khối lượng tịnh (chưa trừ tạp)', so(net, 3) + ' kg');
+      if (v.gia > 0) K(r, 'Thành tiền', tien(sau * v.gia), true);
+      r.so.net = net; r.so.sau = sau; return r;
+    },
+    vd: [{ v: { tong: '1250', sb: '20', b1: '2', tap: '0' }, so: { net: 1210, sau: 1210 } }, { v: { tong: '1250', sb: '20', b1: '2', tap: '2' }, so: { sau: 1185.8 } }],
+    hd: 'Cân gà, cân nông sản theo lồng, bao: nhập số lồng và bì mỗi lồng.' });
+
+  them({ id: 'dinhmuc', ten: 'Định mức nguyên liệu, số sản phẩm làm được', nhom: 'quantri', vai: ['cty', 'nld'], ic: '🧱',
+    tu: 'dinh muc nguyen lieu vat tu can bao nhieu cho san luong hao hut ton kho lam duoc bao nhieu san pham',
+    o: [{ k: 'dm', nhan: 'Định mức cho 1 sản phẩm (kg, m, cái…)', kieu: 'so', min: 0 }, { k: 'sl', nhan: 'Số sản phẩm cần làm', kieu: 'so', min: 0 },
+      { k: 'hh', nhan: 'Hao hụt (%)', kieu: 'so', mac: '0', min: 0, max: 100 }, { k: 'ton', nhan: 'Nguyên liệu đang có (cùng đơn vị)', kieu: 'so', min: 0, batBuoc: false }],
+    tinh: function (v, r) {
+      var m1 = v.dm * (1 + v.hh / 100), can = m1 * v.sl;
+      B(r, 'Cần = ' + so(v.dm) + ' × (1 + ' + so(v.hh) + '%) × ' + so(v.sl) + ' = ' + so(can, 4));
+      K(r, 'Nguyên liệu cần', so(can, 4), true); r.so.can = can;
+      if (v.ton >= 0 && m1 > 0) { var lam = Math.floor(v.ton / m1 + 1e-9); K(r, 'Với lượng đang có làm được', so(lam) + ' sản phẩm'); K(r, v.ton >= can ? 'Còn dư' : 'Còn thiếu', so(Math.abs(v.ton - can), 4)); r.so.lam = lam; }
+      return r;
+    },
+    vd: [{ v: { dm: '0.25', sl: '1000', hh: '5', ton: '100' }, so: { can: 262.5, lam: 380 } }, { v: { dm: '2', sl: '10', hh: '0' }, so: { can: 20 } }],
+    hd: 'Dùng cho may mặc, chế biến, xây dựng… miễn cùng một đơn vị đo.' });
+
+  them({ id: 'sanluongca', ten: 'Sản lượng ca, thời gian xong đơn hàng', nhom: 'quantri', vai: ['cty', 'nld'], ic: '⏱️',
+    tu: 'san luong ca cong suat may gio bao lau xong don hang hieu suat bao nhieu ca so gio can',
+    o: [{ k: 'cs', nhan: 'Công suất (sản phẩm / giờ)', kieu: 'so', min: 0 }, { k: 'g', nhan: 'Số giờ mỗi ca', kieu: 'so', mac: '8', min: 0, max: 24 },
+      { k: 'hs', nhan: 'Hiệu suất thực tế (%)', kieu: 'so', mac: '85', min: 1, max: 100 }, { k: 'don', nhan: 'Số lượng đơn hàng', kieu: 'so', min: 0, batBuoc: false }],
+    tinh: function (v, r) {
+      var tt = v.cs * v.hs / 100, ca = tt * v.g;
+      B(r, 'Sản lượng ca = ' + so(v.cs) + ' × ' + so(v.g) + ' giờ × ' + so(v.hs) + '% = ' + so(ca, 2));
+      K(r, 'Sản lượng 1 ca', so(ca, 2), true); r.so.ca = ca;
+      if (v.don > 0 && tt > 0) { var gio = v.don / tt, sc = Math.ceil(v.don / ca - 1e-9); K(r, 'Số giờ chạy cần', so(gio, 2) + ' giờ', true); K(r, 'Số ca cần', so(sc) + ' ca'); r.so.gio = gio; r.so.soca = sc; }
+      return r;
+    },
+    vd: [{ v: { cs: '120', g: '8', hs: '85', don: '5000' }, so: { ca: 816, gio: 49.01960784313726, soca: 7 } }, { v: { cs: '100', g: '10', hs: '100' }, so: { ca: 1000 } }],
+    hd: 'Hiệu suất tính cả thời gian dừng máy, đổi khuôn, nghỉ giữa ca.' });
+
+  /* ══════════════ LƯƠNG, GIỜ CÔNG ══════════════ */
+  them({ id: 'thuong13', ten: 'Lương tháng 13 theo số tháng làm', nhom: 'luong', vai: ['nld', 'cty'], ic: '🎁',
+    tu: 'luong thang 13 thuong tet theo so thang lam viec ty le thuong cuoi nam',
+    o: [{ k: 'l', nhan: 'Mức lương tính thưởng (đ/tháng)', kieu: 'so', min: 0 }, { k: 't', nhan: 'Số tháng làm trong năm', kieu: 'so', mac: '12', min: 0, max: 12 },
+      { k: 'p', nhan: 'Tỉ lệ thưởng công ty áp dụng (%)', kieu: 'so', mac: '100', min: 0 }],
+    tinh: function (v, r) {
+      var x = v.l * v.t / 12 * v.p / 100;
+      B(r, so(v.l) + ' × ' + so(v.t) + '/12 × ' + so(v.p) + '%');
+      K(r, 'Tiền thưởng', tien(x), true);
+      r.canh.push('Pháp luật không bắt buộc lương tháng 13; cách tính theo quy chế hoặc thỏa thuận của công ty. Tiền thưởng tính vào thu nhập chịu thuế TNCN.');
+      r.so.x = x; return r;
+    },
+    vd: [{ v: { l: '10000000', t: '9', p: '100' }, so: { x: 7500000 } }, { v: { l: '12000000', t: '12', p: '50' }, so: { x: 6000000 } }],
+    hd: 'Làm chưa đủ năm thì chia theo số tháng.' });
+
+  them({ id: 'giocong', ten: 'Bảng giờ công (giờ vào, giờ ra)', nhom: 'luong', vai: ['nld', 'cty'], ic: '🕘',
+    tu: 'bang gio cong cham cong gio vao gio ra tong gio lam tang ca nghi trua tinh luong theo gio cong nhan',
+    o: [{ k: 'ds', nhan: 'Mỗi dòng một ngày: giờ vào, giờ ra, số giờ nghỉ', kieu: 'ds', goi: '7:30 17:00 1\n8:00 20:00 1\n22:00 6:00 0,5', giai: 'Giờ viết 7:30 hoặc 7h30. Giờ ra nhỏ hơn giờ vào là ca qua đêm.' },
+      { k: 'chuan', nhan: 'Giờ chuẩn mỗi ngày', kieu: 'so', mac: '8', min: 0, max: 24 }, { k: 'lg', nhan: 'Lương 1 giờ (đ)', kieu: 'so', min: 0, batBuoc: false },
+      { k: 'hs', nhan: 'Hệ số giờ tăng ca (%)', kieu: 'so', mac: '150', min: 100 }],
+    tinh: function (v, r) {
+      var d = dong(v.ds); if (!d.length) return { loi: 'Chưa nhập ngày nào' }; if (d.length > 62) return { loi: 'Tối đa 62 dòng' };
+      var tong = 0, th = 0, tc = 0, bg = [];
+      for (var i = 0; i < d.length; i++) {
+        var p = d[i].split(/\s+/), a = docGio(p[0]), b = docGio(p[1]), ng = p[2] == null ? 0 : S.docSo(p[2]);
+        if (!isFinite(a) || !isFinite(b) || !isFinite(ng) || ng < 0) return { loi: 'Dòng ' + (i + 1) + ' cần: giờ vào, giờ ra, giờ nghỉ (vd 7:30 17:00 1)' };
+        var h = b - a; if (h <= 0) h += 24; h -= ng; if (h < 0) return { loi: 'Dòng ' + (i + 1) + ': giờ nghỉ dài hơn ca làm' };
+        var t1 = Math.min(h, v.chuan), t2 = h - t1; tong += h; th += t1; tc += t2;
+        bg.push([String(i + 1), p[0] + ' – ' + p[1], so(h, 2), so(t1, 2), so(t2, 2)]);
+      }
+      r.bang = { dau: ['Ngày', 'Ca', 'Giờ làm', 'Giờ thường', 'Tăng ca'], dong: bg };
+      K(r, 'Tổng giờ làm', so(tong, 2) + ' giờ', true); K(r, 'Giờ thường', so(th, 2)); K(r, 'Giờ tăng ca', so(tc, 2), true);
+      if (v.lg > 0) { var tl = th * v.lg + tc * v.lg * v.hs / 100; K(r, 'Tiền lương', tien(tl), true); r.so.tien = tl; }
+      r.canh.push('Giờ làm ban đêm (22h–6h) và ngày nghỉ, lễ có mức trả cao hơn — xem máy "Tiền làm thêm giờ".');
+      r.so.tong = tong; r.so.th = th; r.so.tc = tc; return r;
+    },
+    vd: [{ v: { ds: '7:30 17:00 1\n8:00 20:00 1\n22:00 6:00 0,5', chuan: '8', hs: '150' }, so: { tong: 27, th: 23.5, tc: 3.5 } }, { v: { ds: '7:30 17:00 1\n8:00 20:00 1\n22:00 6:00 0,5', chuan: '8', lg: '25000', hs: '150' }, so: { tien: 718750 } }],
+    hd: 'Giờ vượt giờ chuẩn mỗi ngày được tính là tăng ca.' });
+
+  /* ══════════════ TIỀN, VAY ══════════════ */
+  them({ id: 'laiquydoi', ten: 'Quy đổi lãi suất năm ↔ tháng, lãi thực', nhom: 'tien', vai: ['dan', 'cty', 'sv'], ic: '🔄',
+    tu: 'quy doi lai suat nam thang lai suat thuc lai danh nghia ghep lai ear apr lai thang bao nhieu phan tram nam',
+    o: [{ k: 'p', nhan: 'Lãi suất (%)', kieu: 'so', min: 0 }, { k: 'ky', nhan: 'Lãi suất trên đây là', kieu: 'chon', mac: 'nam', chon: [['nam', '% mỗi năm'], ['thang', '% mỗi tháng']] },
+      { k: 'm', nhan: 'Số lần nhập lãi mỗi năm', kieu: 'chon', mac: '12', chon: [['1', '1 (cuối năm)'], ['2', '2 (6 tháng)'], ['4', '4 (quý)'], ['12', '12 (tháng)'], ['365', '365 (ngày)']] }],
+    tinh: function (v, r) {
+      var j = v.ky === 'thang' ? v.p * 12 / 100 : v.p / 100, m = +v.m, e = Math.pow(1 + j / m, m) - 1;
+      B(r, 'Lãi danh nghĩa năm = ' + pt(j) + (v.ky === 'thang' ? ' (= ' + so(v.p) + '% × 12)' : ''));
+      B(r, 'Lãi thực năm = (1 + ' + pt(j) + ' ÷ ' + m + ')^' + m + ' − 1');
+      K(r, 'Lãi danh nghĩa mỗi năm', pt(j, 4)); K(r, 'Lãi danh nghĩa mỗi tháng', pt(j / 12, 4)); K(r, 'Lãi thực mỗi năm (có nhập lãi)', pt(e, 4), true);
+      r.so.j = j; r.so.e = e; return r;
+    },
+    vd: [{ v: { p: '12', ky: 'nam', m: '12' }, so: { e: 0.12682503013196977 } }, { v: { p: '1', ky: 'thang', m: '12' }, so: { j: 0.12, e: 0.12682503013196977 } }, { v: { p: '6', ky: 'nam', m: '1' }, so: { e: 0.06 } }],
+    hd: 'Lãi nhập gốc càng nhiều lần thì lãi thực càng cao hơn lãi ghi.' });
+
+  them({ id: 'tragop0', ten: 'Mua trả góp "0%" có phí: lãi thật bao nhiêu', nhom: 'tien', vai: ['dan'], ic: '🛒',
+    tu: 'tra gop 0 phan tram co phi lai that tra gop dien thoai xe may phi chuyen doi phi ho so lai suat thuc tra gop',
+    o: [{ k: 'gia', nhan: 'Giá món hàng (đ)', kieu: 'so', min: 0 }, { k: 'tt', nhan: 'Trả trước (đ)', kieu: 'so', mac: '0', min: 0 },
+      { k: 'n', nhan: 'Số tháng góp', kieu: 'so', min: 1, max: 120, nguyen: true }, { k: 'pt', nhan: 'Phí mỗi tháng (% số tiền góp)', kieu: 'so', mac: '0', min: 0 },
+      { k: 'p1', nhan: 'Phí trả một lần lúc mua (đ)', kieu: 'so', mac: '0', min: 0, giai: 'Phí hồ sơ, bảo hiểm khoản vay… trả ngay lúc mua.' }],
+    tinh: function (v, r) {
+      var vay = v.gia - v.tt; if (!(vay > 0)) return { loi: 'Số tiền góp phải lớn hơn 0' };
+      var pay = vay / v.n + vay * v.pt / 100, pv = vay - v.p1; if (!(pv > 0)) return { loi: 'Phí một lần lớn hơn số tiền góp' };
+      var i = laiKy(pv, pay, v.n), tong = pay * v.n + v.p1 + v.tt;
+      B(r, 'Mỗi tháng góp = ' + so(vay) + ' ÷ ' + v.n + (v.pt ? ' + ' + so(vay) + ' × ' + so(v.pt) + '%' : '') + ' = ' + so(pay));
+      B(r, 'Tìm lãi tháng r sao cho tổng ' + v.n + ' kỳ góp (quy về hiện tại) = ' + so(pv));
+      K(r, 'Góp mỗi tháng', tien(pay), true); K(r, 'Tổng tiền bỏ ra', tien(tong)); K(r, 'Đắt hơn mua đứt', tien(tong - v.gia));
+      K(r, 'Lãi thật mỗi tháng', pt(i, 3)); K(r, 'Lãi thật quy ra năm', pt(i * 12, 2) + ' (lãi kép: ' + pt(Math.pow(1 + i, 12) - 1, 2) + ')', true);
+      r.so.pay = pay; r.so.i = i; return r;
+    },
+    vd: [{ v: { gia: '12000000', tt: '3000000', n: '6', pt: '1.5', p1: '0' }, so: { pay: 1635000, i: 0.025192165868164307 }, sai: 1e-9 }, { v: { gia: '12000000', tt: '3000000', n: '6', pt: '0', p1: '500000' }, so: { i: 0.016579570300025215 }, sai: 1e-9 }, { v: { gia: '6000000', tt: '0', n: '6', pt: '0', p1: '0' }, so: { i: 0 } }],
+    hd: 'So con số "lãi thật quy ra năm" với lãi vay ngân hàng để biết có nên góp.' });
+
+  them({ id: 'loisuat', ten: 'Lợi suất đầu tư (lãi, lỗ, % năm)', nhom: 'tien', vai: ['dan', 'cty'], ic: '💹',
+    tu: 'loi suat dau tu lai lo bao nhieu phan tram nam co phieu vang dat dau tu loi nhuan quy ra nam',
+    o: [{ k: 'von', nhan: 'Tiền bỏ ra (đ)', kieu: 'so', min: 0 }, { k: 'cuoi', nhan: 'Giá trị lúc bán / hiện tại (đ)', kieu: 'so', min: 0 },
+      { k: 'thu', nhan: 'Tiền nhận thêm trong thời gian giữ (cổ tức, tiền thuê…) (đ)', kieu: 'so', mac: '0', min: 0 },
+      { k: 'ngay', nhan: 'Số ngày nắm giữ', kieu: 'so', min: 1 }],
+    tinh: function (v, r) {
+      if (!(v.von > 0)) return { loi: 'Tiền bỏ ra phải lớn hơn 0' };
+      var l = v.cuoi + v.thu - v.von, p = l / v.von, y = 1 + p > 0 ? Math.pow(1 + p, 365 / v.ngay) - 1 : -1;
+      B(r, 'Lãi = ' + so(v.cuoi) + ' + ' + so(v.thu) + ' − ' + so(v.von) + ' = ' + so(l)); B(r, 'Quy ra năm = (1 + ' + pt(p) + ')^(365/' + so(v.ngay) + ') − 1');
+      K(r, l >= 0 ? 'Tiền lãi' : 'Tiền lỗ', tien(Math.abs(l)), true); K(r, 'Lợi suất cả kỳ', pt(p), true); K(r, 'Lợi suất bình quân năm', pt(y));
+      r.canh.push('Chưa trừ thuế, phí giao dịch nếu không gõ vào. Chỉ là phép tính, không phải lời khuyên đầu tư.');
+      r.so.l = l; r.so.p = p; r.so.y = y; return r;
+    },
+    vd: [{ v: { von: '100000000', cuoi: '112000000', thu: '3000000', ngay: '730' }, so: { p: 0.15, y: 0.07238052947636087 } }, { v: { von: '50000000', cuoi: '45000000', thu: '0', ngay: '365' }, so: { l: -5000000, y: -0.1 } }],
+    hd: 'Giữ dưới 1 năm thì con số % năm có thể phóng đại.' });
+
+  them({ id: 'laidon', ten: 'Tiền lãi theo số ngày (lãi đơn)', nhom: 'tien', vai: ['dan', 'cty'], ic: '📅',
+    tu: 'tien lai theo ngay lai don vay muon tu ngay den ngay lai suat nam 365 360 tinh lai cho vay',
+    o: [{ k: 'goc', nhan: 'Số tiền gốc (đ)', kieu: 'so', min: 0 }, { k: 'p', nhan: 'Lãi suất (%/năm)', kieu: 'so', min: 0 },
+      { k: 'a', nhan: 'Từ ngày', kieu: 'ngay' }, { k: 'b', nhan: 'Đến ngày', kieu: 'ngay', mac: hn },
+      { k: 'cs', nhan: 'Số ngày một năm', kieu: 'chon', mac: '365', chon: [['365', '365 ngày'], ['360', '360 ngày']] }],
+    tinh: function (v, r) {
+      var n = Math.round((S.ngay.docNgay(v.b) - S.ngay.docNgay(v.a)) / N); if (n < 0) return { loi: 'Đến ngày phải sau từ ngày' };
+      var l = v.goc * v.p / 100 * n / +v.cs;
+      B(r, so(v.goc) + ' × ' + so(v.p) + '% × ' + n + ' ngày ÷ ' + v.cs);
+      K(r, 'Tiền lãi', tien(l), true); K(r, 'Số ngày', n + ' ngày'); K(r, 'Gốc + lãi', tien(v.goc + l));
+      r.so.n = n; r.so.l = l; return r;
+    },
+    vd: [{ v: { goc: '100000000', p: '6', a: '2026-01-01', b: '2026-04-01', cs: '365' }, so: { n: 90, l: 1479452.0547945206 } }, { v: { goc: '100000000', p: '6', a: '2026-01-01', b: '2026-04-01', cs: '360' }, so: { l: 1500000 } }],
+    hd: 'Lãi không nhập vào gốc. Ngân hàng thường tính 365 ngày.' });
+
+  them({ id: 'khanangvay', ten: 'Vay tối đa được bao nhiêu (theo thu nhập)', nhom: 'tien', vai: ['dan', 'nld'], ic: '🏦',
+    tu: 'vay toi da duoc bao nhieu kha nang vay mua nha mua xe theo thu nhap ti le tra no thu nhap hang thang',
+    o: [{ k: 'tn', nhan: 'Thu nhập mỗi tháng (đ)', kieu: 'so', min: 0 }, { k: 'tl', nhan: 'Dành tối đa cho trả nợ (% thu nhập)', kieu: 'so', mac: '40', min: 0, max: 100 },
+      { k: 'no', nhan: 'Đang trả khoản nợ khác (đ/tháng)', kieu: 'so', mac: '0', min: 0 }, { k: 'p', nhan: 'Lãi suất vay (%/năm)', kieu: 'so', min: 0 },
+      { k: 'n', nhan: 'Thời hạn vay (tháng)', kieu: 'so', min: 1, max: 600, nguyen: true }],
+    tinh: function (v, r) {
+      var pay = v.tn * v.tl / 100 - v.no; if (!(pay > 0)) return { loi: 'Khoản nợ đang trả đã vượt mức cho phép — không vay thêm được' };
+      var i = v.p / 1200, P = i > 0 ? pay * (1 - Math.pow(1 + i, -v.n)) / i : pay * v.n;
+      B(r, 'Trả được mỗi tháng = ' + so(v.tn) + ' × ' + so(v.tl) + '% − ' + so(v.no) + ' = ' + so(pay)); B(r, 'Vay tối đa = ' + so(pay) + ' × [1 − (1 + ' + so(i * 100, 4) + '%)^−' + v.n + '] ÷ ' + so(i * 100, 4) + '%');
+      K(r, 'Số tiền vay tối đa', tien(P), true); K(r, 'Trả mỗi tháng (gốc + lãi đều)', tien(pay));
+      r.canh.push('Tính theo trả đều hằng tháng với lãi cố định. Ngân hàng còn xét tài sản bảo đảm và lãi thả nổi sau ưu đãi.');
+      r.so.P = P; return r;
+    },
+    vd: [{ v: { tn: '30000000', tl: '40', no: '2000000', p: '9', n: '240' }, so: { P: 1111449540.2714913 }, sai: 1e-9 }, { v: { tn: '10000000', tl: '50', no: '0', p: '0', n: '12' }, so: { P: 60000000 } }],
+    hd: 'Dùng để ước trước khi đi hỏi vay.' });
+
+  them({ id: 'tkmuctieu', ten: 'Mỗi tháng cần để dành bao nhiêu', nhom: 'tien', vai: ['dan', 'sv', 'nld'], ic: '🎯',
+    tu: 'moi thang can de danh bao nhieu tiet kiem muc tieu mua nha mua xe du tien sau bao nhieu thang gui gop',
+    o: [{ k: 'fv', nhan: 'Số tiền muốn có (đ)', kieu: 'so', min: 0 }, { k: 'co', nhan: 'Đang có sẵn (đ)', kieu: 'so', mac: '0', min: 0 },
+      { k: 'p', nhan: 'Lãi suất (%/năm)', kieu: 'so', mac: '0', min: 0 }, { k: 'n', nhan: 'Sau bao nhiêu tháng', kieu: 'so', min: 1, max: 600, nguyen: true }],
+    tinh: function (v, r) {
+      var i = v.p / 1200, g = Math.pow(1 + i, v.n), con = v.fv - v.co * g;
+      if (con <= 0) { K(r, 'Mỗi tháng cần để dành', '0 đ — tiền có sẵn đã đủ', true); r.so.pmt = 0; return r; }
+      var pmt = i > 0 ? con * i / (g - 1) : con / v.n;
+      B(r, 'Tiền có sẵn sau ' + v.n + ' tháng thành ' + so(v.co * g)); B(r, 'Còn thiếu ' + so(con) + ' → mỗi tháng = ' + so(con) + ' × r ÷ [(1 + r)^' + v.n + ' − 1]');
+      K(r, 'Mỗi tháng cần để dành', tien(pmt), true); K(r, 'Tổng tiền tự bỏ vào', tien(pmt * v.n + v.co)); K(r, 'Tiền lãi nhận', tien(v.fv - pmt * v.n - v.co));
+      r.so.pmt = pmt; return r;
+    },
+    vd: [{ v: { fv: '500000000', co: '0', p: '6', n: '60' }, so: { pmt: 7166400.764714135 }, sai: 1e-9 }, { v: { fv: '500000000', co: '100000000', p: '6', n: '60' }, so: { pmt: 5233120.611771308 }, sai: 1e-9 }, { v: { fv: '12000000', co: '0', p: '0', n: '12' }, so: { pmt: 1000000 } }],
+    hd: 'Để dành cuối mỗi tháng, lãi nhập gốc hằng tháng.' });
+
+  /* ══════════════ CƠ QUAN NHÀ NƯỚC ══════════════ */
+  them({ id: 'hanthutuc', ten: 'Hạn giải quyết hồ sơ (ngày làm việc)', nhom: 'nhanuoc', vai: ['nn', 'dan', 'cty'], ic: '📮',
+    tu: 'han giai quyet ho so ngay hen tra ket qua thu tuc hanh chinh ngay lam viec cong them ngay lam viec giay hen',
+    luat: ['le_duong', 'le_moi'],
+    o: [{ k: 'a', nhan: 'Ngày nhận hồ sơ', kieu: 'ngay', mac: hn }, { k: 'n', nhan: 'Thời hạn (số ngày làm việc)', kieu: 'so', min: 1, max: 1000, nguyen: true },
+      { k: 'nghi', nhan: 'Ngày nghỉ hằng tuần', kieu: 'chon', mac: 't7cn', chon: [['t7cn', 'Thứ bảy và Chủ nhật'], ['cn', 'Chỉ Chủ nhật']] },
+      { k: 'le', nhan: 'Trừ ngày lễ, Tết', kieu: 'hop', mac: true }],
+    tinh: function (v, r) {
+      var a = S.ngay.docNgay(v.a), d = a, dem = 0, le = {}, nam = {}, bo = [];
+      for (var i = 0; i < 3000 && dem < v.n; i++) {
+        d = cong(d, 1); var y = d.getUTCFullYear();
+        if (v.le && !nam[y]) { nam[y] = 1; var o = leNam(y, r.canh); for (var k in o) le[k] = o[k]; }
+        var w = d.getUTCDay(), s = S.ngay.chuoi(d);
+        if (w === 0 || (w === 6 && v.nghi === 't7cn')) continue;
+        if (v.le && le[s]) { bo.push(S.ngay.vn(d) + ' ' + le[s]); continue; }
+        dem++;
+      }
+      B(r, 'Ngày làm việc thứ 1 là ngày làm việc liền sau ngày nhận; bỏ ngày nghỉ hằng tuần' + (v.le ? ', lễ, Tết' : ''));
+      if (bo.length) B(r, 'Ngày lễ đã bỏ: ' + bo.slice(0, 20).join(', '));
+      K(r, 'Ngày hẹn trả kết quả', S.ngay.THU[d.getUTCDay()] + ', ' + S.ngay.vn(d), true); K(r, 'Số ngày lịch', Math.round((d - a) / N) + ' ngày');
+      if (v.le) r.canh.push('Máy trừ ngày lễ cố định và Tết ước 5 ngày (ngày cuối năm âm lịch đến mùng 4). Ngày nghỉ bù, ngày nghỉ thêm dịp 2/9 và lịch Tết chính thức do Chính phủ công bố từng năm — kiểm lại với lịch nghỉ chính thức.');
+      r.so.han = S.ngay.chuoi(d); return r;
+    },
+    vd: [{ v: { a: '2026-12-14', n: '5', nghi: 't7cn', le: false }, so: { han: '2026-12-21' } }, { v: { a: '2026-12-29', n: '3', nghi: 't7cn', le: true }, so: { han: '2027-01-04' } }, { v: { a: '2026-12-14', n: '6', nghi: 'cn', le: false }, so: { han: '2026-12-21' } }],
+    hd: 'Cách đếm phổ biến: không tính ngày nhận hồ sơ.' });
+
+  them({ id: 'thamnien', ten: 'Thâm niên công tác (năm, tháng, ngày)', nhom: 'nhanuoc', vai: ['nn', 'nld', 'cty', 'gv'], ic: '🗂️',
+    tu: 'tham nien cong tac so nam lam viec tu ngay vao lam tinh tham nien thoi gian cong tac nam thang ngay',
+    o: [{ k: 'a', nhan: 'Ngày bắt đầu làm', kieu: 'ngay' }, { k: 'b', nhan: 'Tính đến ngày', kieu: 'ngay', mac: hn },
+      { k: 'tru', nhan: 'Trừ thời gian gián đoạn (tháng)', kieu: 'so', mac: '0', min: 0, nguyen: true }],
+    tinh: function (v, r) {
+      var a = S.ngay.docNgay(v.a), b = S.ngay.docNgay(v.b); if (b < a) return { loi: 'Ngày tính đến phải sau ngày bắt đầu' };
+      var M = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth(); if (b.getUTCDate() < a.getUTCDate()) M--;
+      var my = a.getUTCFullYear(), mm = a.getUTCMonth() + M, cuoiT = new Date(Date.UTC(my, mm + 1, 0)).getUTCDate();
+      var moc = new Date(Date.UTC(my, mm, Math.min(a.getUTCDate(), cuoiT)));
+      if (moc > b) { M--; mm--; cuoiT = new Date(Date.UTC(my, mm + 1, 0)).getUTCDate(); moc = new Date(Date.UTC(my, mm, Math.min(a.getUTCDate(), cuoiT))); }
+      var y = Math.floor(M / 12), m = M % 12, d = Math.round((b - moc) / N);
+      var th = y * 12 + m - v.tru; if (th < 0) return { loi: 'Thời gian gián đoạn dài hơn thời gian làm' };
+      B(r, 'Từ ' + S.ngay.vn(a) + ' đến ' + S.ngay.vn(b) + ': ' + y + ' năm ' + m + ' tháng ' + d + ' ngày' + (v.tru ? ', trừ ' + v.tru + ' tháng' : ''));
+      K(r, 'Thâm niên', Math.floor(th / 12) + ' năm ' + (th % 12) + ' tháng' + (d ? ' ' + d + ' ngày' : ''), true); K(r, 'Tổng số tháng', so(th));
+      r.so.y = y; r.so.m = m; r.so.d = d; r.so.thang = th; return r;
+    },
+    vd: [{ v: { a: '2010-03-15', b: '2026-12-14', tru: '0' }, so: { y: 16, m: 8, d: 29, thang: 200 } }, { v: { a: '2010-03-15', b: '2026-12-14', tru: '10' }, so: { thang: 190 } }, { v: { a: '2020-01-31', b: '2020-03-01', tru: '0' }, so: { m: 1, d: 1 } }],
+    hd: 'Cách tính phụ cấp thâm niên theo quy định của từng ngành.' });
+
+  /* ══════════════ XÂY DỰNG ══════════════ */
+  them({ id: 'gachlat', ten: 'Số gạch lát nền', nhom: 'xay', vai: ['xd', 'dan'], ic: '🟫',
+    tu: 'so gach lat nen op tuong gach 60x60 80x80 40x40 bao nhieu vien bao nhieu thung hao hut mach gach',
+    o: [{ k: 'd', nhan: 'Chiều dài nền (m)', kieu: 'so', min: 0 }, { k: 'rg', nhan: 'Chiều rộng nền (m)', kieu: 'so', min: 0 },
+      { k: 'a', nhan: 'Cạnh dài viên gạch (cm)', kieu: 'so', min: 1 }, { k: 'b', nhan: 'Cạnh ngắn viên gạch (cm)', kieu: 'so', min: 1 },
+      { k: 'mach', nhan: 'Mạch (mm)', kieu: 'so', mac: '2', min: 0, max: 20 }, { k: 'hh', nhan: 'Hao hụt cắt gạch (%)', kieu: 'so', mac: '5', min: 0, max: 50 },
+      { k: 'vt', nhan: 'Số viên mỗi thùng', kieu: 'so', min: 1, nguyen: true, batBuoc: false }],
+    tinh: function (v, r) {
+      var s = v.d * v.rg, o = (v.a / 100 + v.mach / 1000) * (v.b / 100 + v.mach / 1000), n = s / o, can = Math.ceil(n * (1 + v.hh / 100) - 1e-9);
+      B(r, 'Diện tích = ' + so(v.d) + ' × ' + so(v.rg) + ' = ' + so(s, 3) + ' m²; 1 viên kể mạch chiếm ' + so(o, 6) + ' m²');
+      K(r, 'Số viên cần mua', so(can) + ' viên', true); K(r, 'Chưa tính hao hụt', so(n, 2) + ' viên');
+      if (v.vt > 0) { var th = Math.ceil(can / v.vt - 1e-9); K(r, 'Số thùng', so(th) + ' thùng', true); r.so.thung = th; }
+      r.so.n = n; r.so.can = can; return r;
+    },
+    vd: [{ v: { d: '5', rg: '4', a: '60', b: '60', mach: '2', hh: '5' }, so: { n: 55.18702884074128, can: 58 }, sai: 1e-9 }, { v: { d: '5', rg: '4', a: '40', b: '40', mach: '0', hh: '0', vt: '6' }, so: { can: 125, thung: 21 } }],
+    hd: 'Lát chéo hoặc phòng nhiều góc thì để hao hụt 10–15%.' });
+
+  them({ id: 'bonnuoc', ten: 'Thể tích bể, bồn nước', nhom: 'xay', vai: ['xd', 'dan', 'nong'], ic: '🛢️',
+    tu: 'the tich be nuoc bon nuoc bao nhieu lit m3 khoi be hinh hop hinh tru bom day bao lau',
+    o: [{ k: 'hinh', nhan: 'Hình dạng', kieu: 'chon', mac: 'hop', chon: [['hop', 'Hộp chữ nhật'], ['tru', 'Trụ tròn đứng']] },
+      { k: 'd', nhan: 'Dài (m)', kieu: 'so', min: 0, hien: function (v) { return v.hinh !== 'tru'; } }, { k: 'rg', nhan: 'Rộng (m)', kieu: 'so', min: 0, hien: function (v) { return v.hinh !== 'tru'; } },
+      { k: 'D', nhan: 'Đường kính trong (m)', kieu: 'so', min: 0, hien: function (v) { return v.hinh === 'tru'; } },
+      { k: 'h', nhan: 'Chiều cao nước (m)', kieu: 'so', min: 0 }, { k: 'q', nhan: 'Lưu lượng bơm (lít/phút)', kieu: 'so', min: 0, batBuoc: false }],
+    tinh: function (v, r) {
+      var V = v.hinh === 'tru' ? Math.PI * v.D * v.D / 4 * v.h : v.d * v.rg * v.h;
+      B(r, v.hinh === 'tru' ? 'V = π × ' + so(v.D) + '² ÷ 4 × ' + so(v.h) : 'V = ' + so(v.d) + ' × ' + so(v.rg) + ' × ' + so(v.h));
+      K(r, 'Thể tích', so(V, 4) + ' m³', true); K(r, 'Bằng', so(V * 1000, 1) + ' lít', true);
+      if (v.q > 0) { var p = V * 1000 / v.q; K(r, 'Bơm đầy mất', Math.floor(p / 60) + ' giờ ' + so(p % 60, 1) + ' phút'); r.so.phut = p; }
+      r.so.V = V; r.so.lit = V * 1000; return r;
+    },
+    vd: [{ v: { hinh: 'hop', d: '2', rg: '1.5', h: '1.2', q: '60' }, so: { V: 3.6, phut: 60 } }, { v: { hinh: 'tru', D: '1.2', h: '1.5' }, so: { lit: 1696.4600329384884 }, sai: 1e-9 }],
+    hd: 'Đo kích thước lòng trong của bể.' });
+
+  them({ id: 'khoigo', ten: 'Khối gỗ (m³)', nhom: 'xay', vai: ['xd', 'cty', 'nong'], ic: '🪵',
+    tu: 'tinh khoi go m3 go xe go tron thanh go van go bao nhieu khoi gia go',
+    o: [{ k: 'kieu', nhan: 'Loại', kieu: 'chon', mac: 'xe', chon: [['xe', 'Gỗ xẻ (thanh, ván)'], ['tron', 'Gỗ tròn (cây, khúc)']] },
+      { k: 'day', nhan: 'Dày (cm)', kieu: 'so', min: 0, hien: function (v) { return v.kieu !== 'tron'; } }, { k: 'rg', nhan: 'Rộng (cm)', kieu: 'so', min: 0, hien: function (v) { return v.kieu !== 'tron'; } },
+      { k: 'D', nhan: 'Đường kính giữa khúc (cm)', kieu: 'so', min: 0, hien: function (v) { return v.kieu === 'tron'; } },
+      { k: 'L', nhan: 'Dài (m)', kieu: 'so', min: 0 }, { k: 'sl', nhan: 'Số thanh, khúc', kieu: 'so', mac: '1', min: 1, nguyen: true },
+      { k: 'gia', nhan: 'Giá (đ/m³)', kieu: 'so', min: 0, batBuoc: false }],
+    tinh: function (v, r) {
+      var v1 = v.kieu === 'tron' ? Math.PI / 4 * Math.pow(v.D / 100, 2) * v.L : v.day / 100 * v.rg / 100 * v.L, V = v1 * v.sl;
+      B(r, v.kieu === 'tron' ? '1 khúc = π ÷ 4 × ' + so(v.D / 100) + '² × ' + so(v.L) + ' = ' + so(v1, 5) + ' m³' : '1 thanh = ' + so(v.day / 100) + ' × ' + so(v.rg / 100) + ' × ' + so(v.L) + ' = ' + so(v1, 5) + ' m³');
+      K(r, 'Tổng khối gỗ', so(V, 4) + ' m³', true); if (v.gia > 0) K(r, 'Thành tiền', tien(V * v.gia), true);
+      if (v.kieu === 'tron') r.canh.push('Gỗ tròn tính theo đường kính đo ở giữa khúc; nơi mua bán có thể dùng cách đo riêng.');
+      r.so.V = V; return r;
+    },
+    vd: [{ v: { kieu: 'xe', day: '5', rg: '10', L: '4', sl: '20' }, so: { V: 0.4 } }, { v: { kieu: 'tron', D: '30', L: '4', sl: '1' }, so: { V: 0.2827433388230814 }, sai: 1e-9 }],
+    hd: 'Đo dày, rộng theo cm; dài theo m.' });
+
+  them({ id: 'daodap', ten: 'Đào hố móng: khối đất, số chuyến xe', nhom: 'xay', vai: ['xd'], ic: '🚜',
+    tu: 'dao ho mong khoi luong dat dao dap dat no roi so chuyen xe cho dat ben ao ho',
+    o: [{ k: 'd', nhan: 'Dài (m)', kieu: 'so', min: 0 }, { k: 'rg', nhan: 'Rộng (m)', kieu: 'so', min: 0 }, { k: 'h', nhan: 'Sâu (m)', kieu: 'so', min: 0 },
+      { k: 'k', nhan: 'Hệ số nở rời của đất', kieu: 'so', mac: '1,2', min: 1, max: 2, giai: 'Đất đào lên xốp hơn, chiếm chỗ nhiều hơn. Gõ theo loại đất nơi làm.' },
+      { k: 'xe', nhan: 'Xe chở được (m³/chuyến)', kieu: 'so', min: 0, batBuoc: false }],
+    tinh: function (v, r) {
+      var V = v.d * v.rg * v.h, Vr = V * v.k;
+      B(r, 'Đất nguyên thổ = ' + so(v.d) + ' × ' + so(v.rg) + ' × ' + so(v.h) + ' = ' + so(V, 3) + ' m³'); B(r, 'Đất đã đào (nở rời) = ' + so(V, 3) + ' × ' + so(v.k));
+      K(r, 'Khối đất đào', so(V, 3) + ' m³', true); K(r, 'Khối đất phải chở', so(Vr, 3) + ' m³');
+      if (v.xe > 0) { var c = Math.ceil(Vr / v.xe - 1e-9); K(r, 'Số chuyến xe', so(c) + ' chuyến', true); r.so.chuyen = c; }
+      r.canh.push('Hố móng thường đào rộng hơn đáy móng và có mái dốc — cộng thêm phần đó vào kích thước.');
+      r.so.V = V; r.so.Vr = Vr; return r;
+    },
+    vd: [{ v: { d: '10', rg: '8', h: '1.5', k: '1.2', xe: '10' }, so: { V: 120, Vr: 144, chuyen: 15 } }, { v: { d: '2', rg: '2', h: '1', k: '1' }, so: { Vr: 4 } }],
+    hd: 'Hố hình hộp; hố khác hình chia nhỏ rồi cộng lại.' });
+
+  /* ══════════════ NÔNG NGHIỆP, CHĂN NUÔI ══════════════ */
+  them({ id: 'voiao', ten: 'Liều vôi, khoáng, thuốc cho ao', nhom: 'nong', vai: ['nong'], ic: '🪣',
+    tu: 'bon voi cho ao khoang tat ao xu ly nuoc ao lieu theo dien tich kg 100m2 gam m3 the tich ao nuoi ca tom',
+    o: [{ k: 'kieu', nhan: 'Liều ghi theo', kieu: 'chon', mac: 'dt', chon: [['dt', 'Diện tích (kg / 100 m²)'], ['tt', 'Thể tích nước (g / m³)']] },
+      { k: 's', nhan: 'Diện tích ao (m²)', kieu: 'so', min: 0 }, { k: 'h', nhan: 'Độ sâu nước trung bình (m)', kieu: 'so', min: 0, hien: function (v) { return v.kieu === 'tt'; } },
+      { k: 'l', nhan: 'Liều dùng (theo hướng dẫn trên bao, của kỹ thuật)', kieu: 'so', min: 0 }],
+    tinh: function (v, r) {
+      var kg;
+      if (v.kieu === 'tt') { var V = v.s * v.h; kg = V * v.l / 1000; B(r, 'Thể tích = ' + so(v.s) + ' × ' + so(v.h) + ' = ' + so(V, 2) + ' m³; × ' + so(v.l) + ' g ÷ 1000'); K(r, 'Thể tích nước', so(V, 2) + ' m³'); }
+      else { kg = v.s / 100 * v.l; B(r, so(v.s) + ' m² ÷ 100 × ' + so(v.l) + ' kg'); }
+      K(r, 'Lượng cần dùng', so(kg, 3) + ' kg', true); r.so.kg = kg;
+      r.canh.push('Liều tùy độ pH, loại đất và mục đích (cải tạo hay xử lý định kỳ) — dùng đúng liều trên bao bì hoặc theo cán bộ kỹ thuật.');
+      return r;
+    },
+    vd: [{ v: { kieu: 'dt', s: '2000', l: '10' }, so: { kg: 200 } }, { v: { kieu: 'tt', s: '1000', h: '1.2', l: '2' }, so: { kg: 2.4 } }],
+    hd: 'Ao 1 sào Bắc Bộ = 360 m².' });
+
+  them({ id: 'matdonuoi', ten: 'Mật độ nuôi: số con, diện tích chuồng, ao', nhom: 'nong', vai: ['nong'], ic: '🐔',
+    tu: 'mat do nuoi ga heo ca tom con tren m2 dien tich chuong bao nhieu con chuong rong bao nhieu tha bao nhieu con giong',
+    o: [{ k: 'kieu', nhan: 'Tính', kieu: 'chon', mac: 'con', chon: [['con', 'Có diện tích → thả được bao nhiêu con'], ['dt', 'Có số con → cần bao nhiêu m²']] },
+      { k: 's', nhan: 'Diện tích chuồng, ao (m²)', kieu: 'so', min: 0, hien: function (v) { return v.kieu !== 'dt'; } },
+      { k: 'c', nhan: 'Số con', kieu: 'so', min: 0, hien: function (v) { return v.kieu === 'dt'; } },
+      { k: 'md', nhan: 'Mật độ (con / m²)', kieu: 'so', min: 0.0001, giai: 'Theo quy trình nuôi của giống, độ tuổi và kiểu chuồng.' }],
+    tinh: function (v, r) {
+      if (v.kieu === 'dt') { var s = v.c / v.md; B(r, so(v.c) + ' con ÷ ' + so(v.md) + ' con/m²'); K(r, 'Diện tích cần', so(s, 2) + ' m²', true); r.so.s = s; return r; }
+      var c = Math.floor(v.s * v.md + 1e-9); B(r, so(v.s) + ' m² × ' + so(v.md) + ' con/m²'); K(r, 'Số con thả được', so(c) + ' con', true); r.so.c = c; return r;
+    },
+    vd: [{ v: { kieu: 'con', s: '200', md: '8' }, so: { c: 1600 } }, { v: { kieu: 'dt', c: '3000', md: '8' }, so: { s: 375 } }],
+    hd: 'Gà lớn dần thì mật độ giảm — tính lại theo từng giai đoạn.' });
+
+  them({ id: 'khauphan', ten: 'Thức ăn cho đàn: kg, số bao, tiền', nhom: 'nong', vai: ['nong'], ic: '🌽',
+    tu: 'khau phan thuc an cho dan ga heo bao nhieu kg moi ngay so bao cam tien thuc an gam con ngay',
+    o: [{ k: 'c', nhan: 'Số con', kieu: 'so', min: 0 }, { k: 'g', nhan: 'Lượng ăn (gam / con / ngày)', kieu: 'so', min: 0 },
+      { k: 'n', nhan: 'Số ngày', kieu: 'so', mac: '1', min: 0 }, { k: 'bao', nhan: 'Khối lượng 1 bao (kg)', kieu: 'so', min: 0, batBuoc: false },
+      { k: 'gia', nhan: 'Giá thức ăn (đ/kg)', kieu: 'so', min: 0, batBuoc: false }],
+    tinh: function (v, r) {
+      var kg = v.c * v.g * v.n / 1000;
+      B(r, so(v.c) + ' con × ' + so(v.g) + ' g × ' + so(v.n) + ' ngày ÷ 1000');
+      K(r, 'Thức ăn cần', so(kg, 3) + ' kg', true); K(r, 'Mỗi ngày', so(v.c * v.g / 1000, 3) + ' kg');
+      if (v.bao > 0) { var b = Math.ceil(kg / v.bao - 1e-9); K(r, 'Số bao', so(b) + ' bao', true); r.so.bao = b; }
+      if (v.gia > 0) { K(r, 'Tiền thức ăn', tien(kg * v.gia), true); r.so.tien = kg * v.gia; }
+      r.so.kg = kg; return r;
+    },
+    vd: [{ v: { c: '1000', g: '120', n: '30', bao: '25', gia: '12000' }, so: { kg: 3600, bao: 144, tien: 43200000 } }, { v: { c: '50', g: '100', n: '1' }, so: { kg: 5 } }],
+    hd: 'Lượng ăn theo bảng của hãng thức ăn cho từng tuần tuổi.' });
+
+  var AP = { ga: 21, vit: 28, ngan: 35, ngong: 30, cut: 17, bocau: 18 };
+  them({ id: 'trungap', ten: 'Ngày trứng nở (ấp trứng)', nhom: 'nong', vai: ['nong', 'dan'], ic: '🐣',
+    tu: 'ap trung ngay no trung ga vit ngan ngong cut bo cau may ap bao nhieu ngay no ngung dao trung',
+    o: [{ k: 'loai', nhan: 'Loại trứng', kieu: 'chon', mac: 'ga', chon: [['ga', 'Gà (≈ 21 ngày)'], ['vit', 'Vịt (≈ 28 ngày)'], ['ngan', 'Ngan (≈ 35 ngày)'], ['ngong', 'Ngỗng (≈ 30 ngày)'], ['cut', 'Cút (≈ 17 ngày)'], ['bocau', 'Bồ câu (≈ 18 ngày)'], ['khac', 'Khác (tự gõ)']] },
+      { k: 'n', nhan: 'Số ngày ấp (để trống = theo loại)', kieu: 'so', min: 1, max: 60, nguyen: true, batBuoc: false },
+      { k: 'a', nhan: 'Ngày vào máy ấp', kieu: 'ngay', mac: hn }],
+    tinh: function (v, r) {
+      var n = v.n > 0 ? v.n : AP[v.loai]; if (!(n > 0)) return { loi: 'Gõ số ngày ấp' };
+      var a = S.ngay.docNgay(v.a), no = cong(a, n), ngung = cong(a, n - 3);
+      B(r, S.ngay.vn(a) + ' + ' + n + ' ngày');
+      K(r, 'Ngày nở dự kiến', S.ngay.THU[no.getUTCDay()] + ', ' + S.ngay.vn(no), true); K(r, 'Ngừng đảo trứng, chuyển sang nở (≈ 3 ngày trước)', S.ngay.vn(ngung));
+      r.canh.push('Số ngày ấp thường gặp; tùy giống, nhiệt độ và độ ẩm có thể sớm hoặc muộn 1–2 ngày.');
+      r.so.no = S.ngay.chuoi(no); return r;
+    },
+    vd: [{ v: { loai: 'ga', a: '2026-12-14' }, so: { no: '2027-01-04' } }, { v: { loai: 'vit', a: '2026-12-14' }, so: { no: '2027-01-11' } }, { v: { loai: 'khac', n: '10', a: '2026-12-25' }, so: { no: '2027-01-04' } }],
+    hd: 'Ngày vào máy tính là ngày 0.' });
+
+  /* ══════════════ Y TẾ, PHA CHẾ ══════════════ */
+  them({ id: 'phaloang', ten: 'Pha loãng dung dịch, pha cồn (nồng độ C1·V1 = C2·V2)', nhom: 'yte', vai: ['yt', 'nong', 'hs', 'cty', 'dan'], ic: '🧪',
+    tu: 'pha loang dung dich c1v1 c2v2 nong do pha con 70 do 90 do 96 do doi con 90 do thanh 70 do con sat khuan nuoc them bao nhieu pha thuoc sat trung',
+    o: [{ k: 'kieu', nhan: 'Tính', kieu: 'chon', mac: 'v1', chon: [['v1', 'Muốn có V2 → cần bao nhiêu dung dịch gốc'], ['v2', 'Có V1 dung dịch gốc → pha được bao nhiêu']] },
+      { k: 'c1', nhan: 'Nồng độ dung dịch gốc C1 (%)', kieu: 'so', min: 0 }, { k: 'c2', nhan: 'Nồng độ cần pha C2 (%)', kieu: 'so', min: 0 },
+      { k: 'v2', nhan: 'Thể tích cần pha V2 (ml)', kieu: 'so', min: 0, hien: function (v) { return v.kieu !== 'v2'; } },
+      { k: 'v1', nhan: 'Thể tích dung dịch gốc có V1 (ml)', kieu: 'so', min: 0, hien: function (v) { return v.kieu === 'v2'; } }],
+    tinh: function (v, r) {
+      if (!(v.c2 > 0) || !(v.c1 > 0)) return { loi: 'Nồng độ phải lớn hơn 0' };
+      if (v.c2 > v.c1) return { loi: 'Nồng độ cần pha phải nhỏ hơn nồng độ gốc (chỉ pha loãng được)' };
+      var V1, V2;
+      if (v.kieu === 'v2') { V1 = v.v1; V2 = v.c1 * V1 / v.c2; B(r, 'V2 = ' + so(v.c1) + ' × ' + so(V1) + ' ÷ ' + so(v.c2)); }
+      else { V2 = v.v2; V1 = v.c2 * V2 / v.c1; B(r, 'V1 = ' + so(v.c2) + ' × ' + so(V2) + ' ÷ ' + so(v.c1)); }
+      K(r, 'Dung dịch gốc', so(V1, 2) + ' ml', true); K(r, 'Thêm nước (dung môi)', so(V2 - V1, 2) + ' ml', true); K(r, 'Được', so(V2, 2) + ' ml');
+      r.canh.push('Chỉ để tham khảo. Thuốc, dịch truyền trong y tế phải kiểm lại theo y lệnh và hướng dẫn của nhà sản xuất.');
+      r.so.V1 = V1; r.so.V2 = V2; r.so.nuoc = V2 - V1; return r;
+    },
+    vd: [{ v: { kieu: 'v1', c1: '70', c2: '40', v2: '1000' }, so: { V1: 571.4285714285714, nuoc: 428.57142857142856 }, sai: 1e-9 }, { v: { kieu: 'v2', c1: '10', c2: '2', v1: '50' }, so: { V2: 250, nuoc: 200 } }],
+    hd: 'Cùng một đơn vị nồng độ (%, mg/ml…) và cùng đơn vị thể tích.' });
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
 <script id="smt-ui">
 /* ═══════════════════════════════════════════════════════════════════════════════════════
    SIÊU MÁY TÍNH — GIAO DIỆN + 2 TRỢ LÝ (chạy không cần mạng, không gọi AI bên ngoài)
@@ -11266,7 +11911,7 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
     var t = $('tab-cai'); if (!t || !t.firstElementChild) return;
     if (!t.querySelector('[data-smt="the"]')) {
       var c = D.createElement('div'); c.className = 'card'; c.setAttribute('data-smt', 'the');
-      c.innerHTML = '<h2>🧮 Siêu Máy Tính</h2><div class="hint">165 máy tính cho học sinh lớp 1–12, sinh viên, giáo viên, công ty từ giám đốc đến công nhân, cơ quan nhà nước, nông dân, xây dựng, y tế và người buôn bán: lương Gross ↔ Net, thuế, bảo hiểm, thất nghiệp, lương hưu, vay, tiết kiệm, toán, lý hóa sinh, thống kê, kế toán, hòa vốn, phân bón, bê tông, điện mặt trời, chia mạng IP… Máy Cơ bản miễn phí; các máy khác dùng gói Siêu Máy Tính (tính riêng với gói cân, có dùng thử).</div><div class="btns"><button type="button" class="btn pri" data-smt="mo">🧮 Mở Siêu Máy Tính</button></div>';
+      c.innerHTML = '<h2>🧮 Siêu Máy Tính</h2><div class="hint">200 máy tính cho học sinh lớp 1–12, sinh viên, giáo viên, công ty từ giám đốc đến công nhân, cơ quan nhà nước, nông dân, xây dựng, y tế và người buôn bán: lương Gross ↔ Net, thuế, bảo hiểm, thất nghiệp, lương hưu, vay, tiết kiệm, toán, lý hóa sinh, thống kê, kế toán, hòa vốn, tiền chậm nộp thuế, trả góp 0% lãi thật, phân bón, ấp trứng, bê tông, gạch lát nền, pha loãng dung dịch, điện mặt trời, mã vạch, chia mạng IP… Máy Cơ bản miễn phí; các máy khác dùng gói Siêu Máy Tính (tính riêng với gói cân, có dùng thử).</div><div class="btns"><button type="button" class="btn pri" data-smt="mo">🧮 Mở Siêu Máy Tính</button></div>';
       c.querySelector('[data-smt="mo"]').addEventListener('click', function (e) { try { e.preventDefault(); e.stopPropagation(); } catch (x) {} G.showTab('smt'); });
       var mtb = t.querySelector('[data-mtb="the"]');
       if (mtb && mtb.parentNode === t) t.insertBefore(c, mtb.nextSibling); else t.insertBefore(c, t.firstElementChild);
@@ -11275,8 +11920,8 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
     for (var i = 0; i < hs.length; i++) if (/Hướng dẫn sử dụng/.test(hs[i].textContent || '')) { the = hs[i].parentNode; break; }
     if (the && !the.querySelector('[data-smt="hd"]')) {
       var d = D.createElement('details'); d.setAttribute('data-smt', 'hd');
-      d.innerHTML = '<summary>🧮 Siêu Máy Tính — 165 máy tính lương, thuế, vay, học tập, công ty, nông nghiệp, xây dựng, y tế… trong một thẻ</summary>'
-        + '<p>Bấm thẻ <b>Máy tính</b> ở thanh dưới cùng (hoặc <b>Cài đặt → 🧮 Mở Siêu Máy Tính</b>). Không biết dùng máy nào thì gõ việc cần làm vào ô <b>🔎 Cần tính gì?</b>, ví dụ <b>lương 20 triệu</b>, <b>vay 500tr</b>, <b>âm lịch</b>, <b>phương trình bậc 2</b>, <b>trợ cấp thất nghiệp</b>, <b>phân bón</b>: trợ lý gợi ý máy hợp nhất và <b>điền sẵn số</b> bạn đã gõ. Bấm Enter là mở máy đầu tiên.</p>'
+      d.innerHTML = '<summary>🧮 Siêu Máy Tính — 200 máy tính lương, thuế, vay, học tập, công ty, nông nghiệp, xây dựng, y tế… trong một thẻ</summary>'
+        + '<p>Bấm thẻ <b>Máy tính</b> ở thanh dưới cùng (hoặc <b>Cài đặt → 🧮 Mở Siêu Máy Tính</b>). Không biết dùng máy nào thì gõ việc cần làm vào ô <b>🔎 Cần tính gì?</b>, ví dụ <b>lương 20 triệu</b>, <b>vay 500tr</b>, <b>âm lịch</b>, <b>phương trình bậc 2</b>, <b>trợ cấp thất nghiệp</b>, <b>phân bón</b>, <b>trả góp</b>, <b>ấp trứng</b>: trợ lý gợi ý máy hợp nhất và <b>điền sẵn số</b> bạn đã gõ. Bấm Enter là mở máy đầu tiên.</p>'
         + '<p>Trong mỗi máy: <b>❓ Hướng dẫn</b> giải thích từng ô; <b>👆 Chỉ tận tay</b> làm sáng từng ô một, nói ô đó điền gì, bấm <b>Tiếp ▶</b> cho tới nút <b>= Tính</b>; <b>✨ Điền ví dụ</b> điền sẵn số mẫu để xem cách tính. Gõ số kiểu nào cũng được: 15000000, 15.000.000, 15tr, 1,5 tỷ, 500k.</p>'
         + '<p>Kết quả có <b>các bước tính</b> và <b>📜 Căn cứ pháp lý</b>: lương tối thiểu vùng, lương cơ sở, biểu thuế TNCN, giảm trừ gia cảnh, tỷ lệ bảo hiểm, thuế GTGT, giá điện… đều ghi số văn bản và ngày hiệu lực; chọn đúng <b>ngày tính</b> để ra đúng mức luật của ngày đó. Chạm ☆ để đưa máy hay dùng lên hàng <b>⭐ Ưa thích</b>.</p>'
         + '<p>Nhóm <b>Cơ bản</b> (máy tính thường, khoa học, phần trăm, phân số, đổi đơn vị, ngày tháng, âm lịch, cơ số, tỷ giá, giảm giá, tiền thối, đọc số tiền bằng chữ, số La Mã, múi giờ, cộng giờ) <b>miễn phí</b>, dùng được cả khi chưa đăng nhập (nút ở màn hình đăng nhập). Các máy có 🔒 cần <b>gói Siêu Máy Tính</b> — gói riêng, không ảnh hưởng gói cân: bấm dòng trạng thái gói ở góc trên để <b>🎁 dùng thử</b> hoặc mua bằng mã QR; chủ phần mềm duyệt là gói tự mở.</p>'
