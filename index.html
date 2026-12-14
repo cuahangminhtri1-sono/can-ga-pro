@@ -347,8 +347,6 @@ details ul{padding-left:18px;margin:6px 0}
 
 <style id="smt-css">/* [SMT1] Siêu Máy Tính — thẻ Máy tính · namespace .smt / s- */
 /* ═════ [SMT1] SIÊU MÁY TÍNH — giao diện (chỉ áp trong .smt, không đụng phần cân) ═════ */
-nav.tabs{grid-template-columns:repeat(6,1fr)}
-nav.tabs button[data-tab="smt"]{white-space:nowrap}
 .smt{display:flex;flex-direction:column;gap:10px;color:var(--ink);font-family:var(--f-body)}
 .smt *{box-sizing:border-box}
 .smt .s-dau{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -521,7 +519,6 @@ nav.tabs button[data-tab="smt"]{white-space:nowrap}
     <button data-tab="phieu">Phiếu</button>
     <button data-tab="so">Sổ</button>
     <button data-tab="cai">Cài đặt</button>
-    <button data-tab="smt" aria-selected="false">Máy tính</button>
   </nav>
 </div>
 <div id="modal" hidden><div class="box" id="modalBox"></div></div>
@@ -3765,7 +3762,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimesta
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 window.__cgpChay = true;
-const APP = "canga", TEN = "Cân Gà Pro", APP_VER = "2026-12-15-CGP19";
+const APP = "canga", TEN = "Cân Gà Pro", APP_VER = "2026-12-15-CGP20";
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -4872,7 +4869,7 @@ onAuthStateChanged(auth, u => {
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "canga", APP_VERSION = "2026-12-15-CGP19";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
+const APP_ID = "canga", APP_VERSION = "2026-12-15-CGP20";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -5082,7 +5079,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"canga", fbTen:"[DEFAULT]", buildMac:"2026-12-15-CGP19", ver:"GTT3" };
+const GT = { app:"canga", fbTen:"[DEFAULT]", buildMac:"2026-12-15-CGP20", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
@@ -6901,7 +6898,7 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, collection, query, where
 "use strict";
 if (window.__CGT2_NET__) return;
 const PROJ = "so-no-cc57a";
-const NET = window.__CGT2_NET__ = { ver: "CGT2", app: "cgp", ban: "2026-12-15-CGP19", uid: "", email: "", loi: "", san: false };
+const NET = window.__CGT2_NET__ = { ver: "CGT2", app: "cgp", ban: "2026-12-15-CGP20", uid: "", email: "", loi: "", san: false };
 try { const q = new URLSearchParams(location.search); if (q.get("view") || q.get("ct") || q.get("vt")) { NET.loi = "trang khách"; return; } } catch (e) {}
 const ngheTK = [];
 function baoTK(){ ngheTK.slice().forEach(f => { try { f(NET.uid); } catch (e) {} }); }
@@ -11703,7 +11700,7 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
     if (gp.u && /chua|thu|tra|het|offhet|trong|sai/.test(st.ma)) h += veMua(gp, st);
     var hot = gp.hotline ? gp.hotline() : '0977823979';
     h += '<div class="s-nut">' + (gp.u && !/admin/.test(st.ma) ? '<button type="button" class="s-b" data-sa="kiem">🔄 Kiểm tra lại</button>' : '') + '<a class="s-b" href="tel:' + esc(hot) + '">📞 Gọi ' + esc(hot) + '</a></div>';
-    h += '<p class="muted">' + (V.che === 'rieng' ? 'Dùng chung tài khoản với các app khác của chủ phần mềm (Cân Gà Pro, Gà Nòi QT, Gà Nòi QTC, Sổ Nợ…). Gói Siêu Máy Tính mua ở đây hay ở thẻ Máy tính trong Cân Gà Pro, Gà Nòi QT, Gà Nòi QTC đều là một gói, dùng được ở mọi nơi. Máy Cơ bản luôn miễn phí.' : noi() ? 'Gói Siêu Máy Tính tính riêng với gói ' + esc(noi()) + ', dùng chung tài khoản. Mua ở đây, ở Cân Gà Pro hay ở app Siêu Máy Tính đều là một gói, dùng được ở mọi nơi. Máy Cơ bản luôn miễn phí.' : 'Gói Siêu Máy Tính tính riêng với gói Cân Gà Pro, dùng chung tài khoản. Mua ở đây, ở app Siêu Máy Tính, Gà Nòi QT hay Gà Nòi QTC đều là một gói, dùng được ở mọi nơi. Máy Cơ bản luôn miễn phí.') + '</p></div>';
+    h += '<p class="muted">' + (V.che === 'rieng' ? 'Dùng chung tài khoản với các app khác của chủ phần mềm (Cân Gà Pro, Gà Nòi QT, Gà Nòi QTC, Sổ Nợ…). Gói Siêu Máy Tính mua ở đây hay ở Cài đặt → Siêu Máy Tính trong Cân Gà Pro, Gà Nòi QT, Gà Nòi QTC đều là một gói, dùng được ở mọi nơi. Máy Cơ bản luôn miễn phí.' : noi() ? 'Gói Siêu Máy Tính tính riêng với gói ' + esc(noi()) + ', dùng chung tài khoản. Mua ở đây, ở Cân Gà Pro hay ở app Siêu Máy Tính đều là một gói, dùng được ở mọi nơi. Máy Cơ bản luôn miễn phí.' : 'Gói Siêu Máy Tính tính riêng với gói Cân Gà Pro, dùng chung tài khoản. Mua ở đây, ở app Siêu Máy Tính, Gà Nòi QT hay Gà Nòi QTC đều là một gói, dùng được ở mọi nơi. Máy Cơ bản luôn miễn phí.') + '</p></div>';
     return h;
   }
   function veMua(gp, st) {
@@ -11875,7 +11872,7 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
 <script id="smt-gan">
 /* ═══════════════════════════════════════════════════════════════════════════════════════
    [SMT1] GẮN SIÊU MÁY TÍNH VÀO CÂN GÀ PRO — chỉ THÊM, không sửa dòng nào của app cân:
-     • thẻ thứ 6 "Máy tính" ở thanh dưới (bọc showTab; đặt curTab='smt' để bàn phím số
+     • khung Siêu Máy Tính #tab-smt, mở từ Cài đặt — không có nút ở thanh dưới (bọc showTab; đặt curTab='smt' để bàn phím số
        và đồng bộ không đụng thẻ Cân)
      • thẻ Cài đặt: thẻ "🧮 Siêu Máy Tính" + bài trong "Hướng dẫn sử dụng"
      • màn đăng nhập: nút mở máy tính miễn phí (khung nổi nằm TRONG cổng nên phím gõ không lọt xuống bàn cân)
@@ -11898,7 +11895,7 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
     function moThe() {
       ['can', 'tien', 'phieu', 'so', 'cai'].forEach(function (x) { var e = $('tab-' + x); if (e) e.hidden = true; });
       tab.hidden = false;
-      Array.prototype.forEach.call(D.querySelectorAll('#nav button'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === 'smt' ? 'true' : 'false'); });
+      Array.prototype.forEach.call(D.querySelectorAll('#nav button'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === 'cai' ? 'true' : 'false'); });
       var dangMo = G.curTab === 'smt';
       G.curTab = 'smt';
       if (dangMo && G.SMTUI.hostHienTai() === host) G.SMTUI.veLai(); else G.SMTUI.gan(host, 'tab');
@@ -11926,11 +11923,11 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
     if (the && !the.querySelector('[data-smt="hd"]')) {
       var d = D.createElement('details'); d.setAttribute('data-smt', 'hd');
       d.innerHTML = '<summary>🧮 Siêu Máy Tính — 200 máy tính lương, thuế, vay, học tập, công ty, nông nghiệp, xây dựng, y tế… trong một thẻ</summary>'
-        + '<p>Bấm thẻ <b>Máy tính</b> ở thanh dưới cùng (hoặc <b>Cài đặt → 🧮 Mở Siêu Máy Tính</b>). Không biết dùng máy nào thì gõ việc cần làm vào ô <b>🔎 Cần tính gì?</b>, ví dụ <b>lương 20 triệu</b>, <b>vay 500tr</b>, <b>âm lịch</b>, <b>phương trình bậc 2</b>, <b>trợ cấp thất nghiệp</b>, <b>phân bón</b>, <b>trả góp</b>, <b>ấp trứng</b>: trợ lý gợi ý máy hợp nhất và <b>điền sẵn số</b> bạn đã gõ. Bấm Enter là mở máy đầu tiên.</p>'
+        + '<p>Vào <b>Cài đặt → 🧮 Mở Siêu Máy Tính</b>. Muốn ra thì bấm thẻ bất kỳ ở thanh dưới. Không biết dùng máy nào thì gõ việc cần làm vào ô <b>🔎 Cần tính gì?</b>, ví dụ <b>lương 20 triệu</b>, <b>vay 500tr</b>, <b>âm lịch</b>, <b>phương trình bậc 2</b>, <b>trợ cấp thất nghiệp</b>, <b>phân bón</b>, <b>trả góp</b>, <b>ấp trứng</b>: trợ lý gợi ý máy hợp nhất và <b>điền sẵn số</b> bạn đã gõ. Bấm Enter là mở máy đầu tiên.</p>'
         + '<p>Trong mỗi máy: <b>❓ Hướng dẫn</b> giải thích từng ô; <b>👆 Chỉ tận tay</b> làm sáng từng ô một, nói ô đó điền gì, bấm <b>Tiếp ▶</b> cho tới nút <b>= Tính</b>; <b>✨ Điền ví dụ</b> điền sẵn số mẫu để xem cách tính. Gõ số kiểu nào cũng được: 15000000, 15.000.000, 15tr, 1,5 tỷ, 500k.</p>'
         + '<p>Kết quả có <b>các bước tính</b> và <b>📜 Căn cứ pháp lý</b>: lương tối thiểu vùng, lương cơ sở, biểu thuế TNCN, giảm trừ gia cảnh, tỷ lệ bảo hiểm, thuế GTGT, giá điện… đều ghi số văn bản và ngày hiệu lực; chọn đúng <b>ngày tính</b> để ra đúng mức luật của ngày đó. Chạm ☆ để đưa máy hay dùng lên hàng <b>⭐ Ưa thích</b>.</p>'
         + '<p>Nhóm <b>Cơ bản</b> (máy tính thường, khoa học, phần trăm, phân số, đổi đơn vị, ngày tháng, âm lịch, cơ số, tỷ giá, giảm giá, tiền thối, đọc số tiền bằng chữ, số La Mã, múi giờ, cộng giờ) <b>miễn phí</b>, dùng được cả khi chưa đăng nhập (nút ở màn hình đăng nhập). Các máy có 🔒 cần <b>gói Siêu Máy Tính</b> — gói riêng, không ảnh hưởng gói cân, mua một lần dùng được cả ở app Siêu Máy Tính, Gà Nòi QT và Gà Nòi QTC: bấm dòng trạng thái gói ở góc trên để <b>🎁 dùng thử</b> hoặc mua bằng mã QR; chủ phần mềm duyệt là gói tự mở.</p>'
-        + '<p>Máy tính chạy ngay trên điện thoại, không cần mạng. Đang ở thẻ Máy tính thì bàn phím số không gõ vào bàn cân; quay lại thẻ <b>Cân</b> là cân như cũ.</p>';
+        + '<p>Máy tính chạy ngay trên điện thoại, không cần mạng. Đang mở Siêu Máy Tính thì bàn phím số không gõ vào bàn cân; quay lại thẻ <b>Cân</b> là cân như cũ.</p>';
       var mtbHd = the.querySelector('[data-mtb="hd"]'), dau = mtbHd || the.querySelector('details');
       if (dau && dau.parentNode === the) the.insertBefore(d, dau.nextSibling); else the.appendChild(d);
     }
