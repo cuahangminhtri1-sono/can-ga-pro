@@ -2,6 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<script>/* [VAOTRAI] Trại Gà Pro là app chính: mở app này là vào thẳng Trại (thư mục trai/). Chỉ chuyển khi: mở ở cửa sổ chính (không nằm trong khung của Trại), đúng trang gốc, không có ?…/#… (trang khách, liên kết đặc biệt), máy này đã mở được Trại (dấu tgp_vao_v1 do Trại ghi, Trại bị khoá thì tự xoá), và không vừa bấm "Mở riêng" từ Trại (dấu phiên tgp_goc). Dừng tải trang này trước khi chuyển ⇒ app này không chạy gì. */
+(function(){try{if(window.top!==window||location.search||location.hash)return;if(!/^\/can-ga-pro\/(index\.html)?$/i.test(location.pathname))return;if(localStorage.getItem("tgp_vao_v1")!=="1"||sessionStorage.getItem("tgp_goc")==="1")return;if(window.stop)window.stop();location.replace("trai/");}catch(e){}})();</script>
 <script>/* [MT1] 🧮 máy tính bỏ túi: nghe nút Trở về ◁ TRƯỚC mọi khối khác — đang mở máy tính thì nút Trở về chỉ đóng máy tính (thân ở khối [MT1] cuối trang; thiếu khối đó thì dòng này không làm gì) */
 window.__mtbNghe=1;window.addEventListener('popstate',function(e){try{if(window.__mtbPop&&window.__mtbPop(e))e.stopImmediatePropagation();}catch(x){}},true);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -12831,7 +12833,7 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
     var t = D.getElementById('tab-cai'); if(!t || !t.firstElementChild) return;
     if(!t.querySelector('[data-tgp="the"]')){
       var c = D.createElement('div'); c.className = 'card'; c.setAttribute('data-tgp', 'the');
-      c.innerHTML = '<h2>🏡 Trại Gà Pro</h2><div class="hint">Quản lý trại gà: từng lứa nuôi, lịch thuốc, cám, kho, số con, lời lỗ. <b>Đi kèm Cân Gà Pro, không trả thêm</b>: tài khoản còn hạn Cân Gà Pro là Trại Gà Pro mở theo cùng hạn — đăng nhập bằng đúng email này. Phiếu cân có chọn <b>Bán từ đàn</b> thì Trại tự trừ số con và cộng doanh thu vào lứa.</div><div class="btns"><a class="btn pri" href="../GA-NOI/trai/" target="_top">🏡 Mở Trại Gà Pro</a></div>';
+      c.innerHTML = '<h2>🏡 Trại Gà Pro</h2><div class="hint">Quản lý trại gà: từng lứa nuôi, lịch thuốc, cám, kho, số con, lời lỗ. <b>Đi kèm Cân Gà Pro, không trả thêm</b>: tài khoản còn hạn Cân Gà Pro là Trại Gà Pro mở theo cùng hạn — đăng nhập bằng đúng email này. Phiếu cân có chọn <b>Bán từ đàn</b> thì Trại tự trừ số con và cộng doanh thu vào lứa.</div><div class="btns"><a class="btn pri" href="trai/" target="_top">🏡 Mở Trại Gà Pro</a></div>';
       var sau = t.querySelector('[data-smt="the"]') || t.querySelector('[data-mtb="the"]');
       if(sau && sau.parentNode === t) t.insertBefore(c, sau.nextSibling); else t.insertBefore(c, t.firstElementChild);
     }
@@ -12843,7 +12845,7 @@ const ID_OK = /^[A-Za-z0-9_-]{1,64}$/, MAY_OK = /^[a-z0-9]{8,40}$/;
         + '<p>Vào <b>Cài đặt → 🏡 Mở Trại Gà Pro</b>, đăng nhập <b>đúng email</b> của Cân Gà Pro. Tài khoản còn hạn Cân Gà Pro (hoặc Gà Nòi) thì Trại tự mở theo hạn đó, <b>không trả thêm</b>; gia hạn Cân Gà Pro là Trại gia hạn theo. Chưa dùng app gà nào thì Trại có dùng thử.</p>'
         + '<p>Trại ghi từng lứa: số con, chết, cám, thuốc, cân mẫu, chi phí, kho cám thuốc, chi chung trại (điện, lương, khấu hao), rồi tính <b>lời lỗ thật</b> từng lứa và cả trại, giá hoà vốn, ngày bán có lời nhất. Có trợ lý hỏi đáp và chế độ thợ (ẩn tiền).</p>'
         + '<p><b>Nối với phiếu cân:</b> ở thẻ Tính tiền chọn <b>Bán từ đàn</b> đúng đàn, lưu phiếu vào Sổ ⇒ Trại tự trừ số con, cộng kg bán và doanh thu vào lứa đó. Xoá phiếu thì số con cộng lại. Đàn tạo ở Trại hoặc Gà Nòi đều hiện ở đây để chọn.</p>'
-        + '<p><b>Trại là app chính:</b> trong Trại có nút <b>⚖️ Cân</b> vàng ở giữa, mở ngay Cân Gà Pro này bên trong Trại, cùng tài khoản, cùng sổ phiếu, không đổi con số nào. Muốn dùng riêng thì vẫn mở Cân Gà Pro như trước.</p>';
+        + '<p><b>Trại là app chính:</b> trong Trại có nút <b>⚖️ Cân</b> vàng ở giữa, mở ngay Cân Gà Pro này bên trong Trại, cùng tài khoản, cùng sổ phiếu, không đổi con số nào. Máy đã mở Trại một lần thì từ đó mở Cân Gà Pro là vào thẳng Trại; muốn dùng riêng như trước thì trong Trại bấm <b>Thêm → Mở riêng</b>.</p>';
       var dau = the.querySelector('[data-smt="hd"]') || the.querySelector('details');
       if(dau && dau.parentNode === the) the.insertBefore(d, dau.nextSibling); else the.appendChild(d);
     }
