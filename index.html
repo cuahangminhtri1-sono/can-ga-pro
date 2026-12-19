@@ -3505,7 +3505,7 @@ function xuLySo(){
     var r=SO.sv[id],b=B[id],lh=loc[id],a=own(kho,id)?kho[id]:null,rh=str(r.h);
     if(r.xoa===true){
       delete SO.xoa[id];
-      if(lh!==undefined){if(b===undefined||b==='x'||lh===b){histXoa(id);doiH=true;B[id]='x'}else gui[id]=1}
+      if(lh!==undefined){if(b===undefined||b==='x'||lh===b){histXoa(id);doiH=true;B[id]='x';daGhi=true;try{saveHist()}finally{daGhi=false}}else gui[id]=1}   /* [XOA1] xoá theo dấu xoá máy chủ: ghi sổ TỪNG PHIẾU một ⇒ Gà Nòi (cùng máy, đang mở cùng lúc trong Trại) hiểu là xoá, không lấy lại ⇒ hết xoá–lấy lại liên tục */
       else{if(a)xoaKho.push(id);B[id]='x'}
       continue;
     }
